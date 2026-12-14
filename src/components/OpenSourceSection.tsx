@@ -4,7 +4,6 @@ import { ArrowUpRight } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import type { GitHubRepo } from "@/lib/github";
 import { useRepositories } from "@/hooks/useRepositories";
-import { posts } from "@/data/writing";
 import { PROFILE } from "@/data/profile";
 import { PillButton } from "./ui/Pill";
 import { ExternalLink, HoverArrow } from "./ui/ExternalLink";
@@ -87,10 +86,10 @@ const IndexRow = ({ repo, index, active }: { repo: GitHubRepo; index: number; ac
 const SHOWN = 6;
 
 /**
- * (Open source) and (Writing). The repos are an index of large names: on wide screens the row
- * nearest the middle of the screen is the active one, full white with an emerald number and its
- * description and meta showing, while the rest dim; a focused row is active while it has focus.
- * Phones, tablets and reduced motion show every row in full. Writing is one compact row.
+ * (Open source). The repos are an index of large names: on wide screens the row nearest the
+ * middle of the screen is the active one, full white with an emerald number and its description
+ * and meta showing, while the rest dim; a focused row is active while it has focus.
+ * Phones, tablets and reduced motion show every row in full.
  */
 const OpenSourceSection = () => {
   // Fetched as soon as the section mounts (it mounts on idle or as the visitor nears it), not when
@@ -224,38 +223,6 @@ const OpenSourceSection = () => {
             )}
           </>
         )}
-
-        {/* Writing: three early essays, one compact row on wide screens; stacked below lg, where
-            three columns squeeze the titles onto four lines */}
-        <div className="mt-24 lg:mt-32 pt-10 border-t border-line grid lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] gap-8 lg:gap-12">
-          <div>
-            <motion.p {...reveal()} className="t-label mb-4">
-              Writing
-            </motion.p>
-            <p className="t-body text-muted text-[15px] max-w-xs">
-              Early essays from 2020, before my first engineering role. One idea each.
-            </p>
-          </div>
-          <ol className="grid lg:grid-cols-3 gap-px bg-line border border-line rounded-lg overflow-hidden">
-            {[...posts]
-              .sort((a, b) => b.published.localeCompare(a.published))
-              .map((p, i) => (
-                <motion.li key={p.url} {...rowIn(i)} className="bg-night">
-                  <ExternalLink
-                    href={p.url}
-                    className="group flex flex-col h-full p-5 md:p-6 hover:bg-snow/[0.03] transition-colors duration-fast"
-                  >
-                    <span className="flex items-center justify-between t-figure text-[13px] text-muted">
-                      {monthYear(`${p.published}T00:00:00Z`)}
-                      <HoverArrow accent />
-                    </span>
-                    <span className="mt-4 t-heading text-xl md:text-2xl text-snow">{p.title}</span>
-                    <span className="mt-2 t-body text-[14px] text-muted line-clamp-3">{p.takeaway}</span>
-                  </ExternalLink>
-                </motion.li>
-              ))}
-          </ol>
-        </div>
       </div>
     </section>
   );

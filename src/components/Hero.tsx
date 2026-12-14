@@ -58,7 +58,7 @@ const BlurWords = ({
 /**
  * The introduction, matched to sarang-space.site's Hero.jsx: an accent label, "Hey, I'm"
  * as an outlined italic serif ghost behind the name in Inter Black, letters rising in one
- * by one, three paragraphs that rise in word by word and get quieter, then Explore. The
+ * by one, two paragraphs that rise in word by word, the second quieter, then Explore. The
  * original photo is pinned on the right and pushes in as you scroll; the whole block lifts
  * and fades as it leaves.
  */
@@ -222,12 +222,11 @@ const Hero = () => {
           >
             Hey, I&apos;m
           </motion.span>{" "}
-          {/* The name arrives whole: one soft rise out of a blur, no per-letter tumble */}
+          {/* The name arrives whole: one soft rise into place, no blur and no per-letter tumble */}
           <motion.span
             className="block -mt-2 md:-mt-6 pb-[0.26em] -mb-[0.14em]"
-            initial={reduceMotion ? false : { opacity: 0, y: 28, filter: "blur(12px)" }}
-            // The filter is dropped once the blur has cleared: WebKit clips a filtered element's glyphs to its box
-            animate={show ? { opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } } : {}}
+            initial={reduceMotion ? false : { opacity: 0, y: 28 }}
+            animate={show ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 1.1, ease: OUT, delay: 0.75 }}
           >
             {`${PROFILE.first}.`}
@@ -249,14 +248,6 @@ const Hero = () => {
             step={0.022}
             className="text-xs md:text-sm text-white/55 font-light leading-relaxed"
             text="I mainly work with Java, Spring Boot, Kafka, and Python, and today I own cards, payments, and an LLM assistant for a *banking* *platform*."
-          />
-          <BlurWords
-            show={show}
-            start={1.9}
-            step={0.015}
-            // The quieter lines step down from the first but still clear AA contrast for small text
-            className="text-xs md:text-sm text-white/50 font-light leading-relaxed"
-            text="On my own time I build AI that *verifies* who it's talking to, and an *on-device* banking assistant where the model never leaves the phone."
           />
 
           <motion.div {...rise(2.2)} className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">

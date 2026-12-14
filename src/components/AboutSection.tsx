@@ -5,13 +5,11 @@ import { FillText } from "./ui/FillText";
 import { DrawRule } from "./ui/DrawRule";
 import { PROFILE } from "@/data/profile";
 import ExperienceTimer from "./ui/ExperienceTimer";
-import ScrambleNumber from "./ui/ScrambleNumber";
 import { Smoke } from "./ui/Smoke";
 import { ExternalLink, HoverArrow } from "./ui/ExternalLink";
 import { Portrait } from "./ui/Portrait";
 import { useSectionScroll } from "@/hooks/useSectionScroll";
 import { useSmoothScroll } from "@/context/smoothScroll";
-import { useLocalTime } from "@/hooks/useLocalTime";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useRepositories } from "@/hooks/useRepositories";
 import { EASE, reveal } from "@/lib/motion";
@@ -22,9 +20,6 @@ const STATEMENT =
   "I spent five years building the systems that move money. Now I build the AI that works on top of them, with the same standards.";
 
 const card = "spot relative rounded-lg border border-line bg-tile overflow-hidden";
-
-/** The pale ground of the belief section above, continued behind this sheet's top corners */
-const PALE = "hsl(var(--pale))";
 
 /** The live counter card: on wide screens the rest of the bento is dealt out from behind it */
 const ANCHOR = 2;
@@ -45,7 +40,7 @@ const CounterFace = ({ timerRef }: { timerRef?: React.Ref<HTMLDivElement> }) => 
     <div className="relative">
       <p className="t-heading text-3xl md:text-4xl">Production first</p>
       <DrawRule center className="w-10 bg-snow/30 my-4" />
-      <p className="t-body text-snow/70 text-[15px]">Five years of backend systems, now applied to AI that ships.</p>
+      <p className="t-body text-snow/70 text-[15px]">Counted from my first day at FIS Global, July 2021.</p>
     </div>
   </>
 );
@@ -53,14 +48,13 @@ const CounterFace = ({ timerRef }: { timerRef?: React.Ref<HTMLDivElement> }) => 
 /**
  * (Who I am): a bento after spector.framer.website. A founder card with the portrait and
  * bio, a vertical label strip, a tall dark card with the live counter over drifting smoke,
- * a principle card, the story with a way to the work, the services count, local time and
- * availability, and the latest public push.
+ * a principle card, the story with a way to the work, and the latest public push. Local time,
+ * availability and the 30+ figure live in Contact and the belief section, so they aren't repeated here.
  *
  * On wide screens, after the statement the counter card fills the screen, smoke and all, with
  * the counter large in the middle. As you scroll it shrinks into its slot in the bento while the
- * cards around it slide out from behind it, tilted, and straighten in theirs; the last row tips
- * up into place. On phones each card tips up as it
- * arrives. All of it follows the scroll both ways.
+ * cards around it slide out from behind it, tilted, and straighten in theirs. On phones each card
+ * tips up as it arrives. All of it follows the scroll both ways.
  */
 
 const AboutSection = () => {
@@ -88,7 +82,6 @@ const AboutSection = () => {
     cancelAnimationFrame(frame.current);
     e.currentTarget.style.setProperty("--spot-o", "0");
   }, []);
-  const time = useLocalTime(PROFILE.timeZone);
   const { repos, loading: latestLoading } = useRepositories(12);
   const latestDone = !latestLoading;
   // Newest by push date, not the featured ordering the list uses
@@ -97,7 +90,7 @@ const AboutSection = () => {
     [repos],
   );
 
-  // The sheet rises out of the pale section as an inset rounded card, opens to full bleed,
+  // The sheet rises out of the black page as an inset rounded card, opens to full bleed,
   // then closes back into a card as it leaves. Clip-path keeps the copy unscaled and crisp.
   const reduceMotion = useReducedMotionConfig();
   const sheet = useRef<HTMLDivElement>(null);
@@ -274,11 +267,7 @@ const AboutSection = () => {
   };
 
   return (
-    <section
-      id="about"
-      className="theme-dark text-snow scroll-mt-16"
-      style={{ background: `linear-gradient(to bottom, ${PALE} 0, ${PALE} 50%, hsl(var(--night)) 50%)` }}
-    >
+    <section id="about" className="theme-dark bg-night text-snow scroll-mt-16">
       <motion.div ref={sheet} style={{ clipPath }} className="bg-graphite px-6 md:px-10 lg:px-12 py-20 lg:py-32">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -336,11 +325,7 @@ const AboutSection = () => {
               >
                 {/* Founder card */}
                 <motion.div ref={setCard(0)} className={`${card} md:col-span-6 lg:col-span-5 p-6 md:p-8 flex flex-col`}>
-                  <span className="flex items-center gap-2 t-figure text-xs text-emerald-300">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" /> Open to
-                    opportunities
-                  </span>
-                  <h3 className="t-heading text-4xl md:text-5xl mt-6">From the engineer</h3>
+                  <h3 className="t-heading text-4xl md:text-5xl">From the engineer</h3>
                   <span className="block w-10 h-px bg-line mt-5 mb-5" aria-hidden="true" />
                   <p className="t-body text-snow/80 max-w-md">{PROFILE.intro}</p>
                   <div className="mt-auto pt-8 flex items-center gap-5">
@@ -420,8 +405,8 @@ const AboutSection = () => {
                   <DrawRule className="w-10 bg-line mt-5 mb-5" />
                   <p className="t-body text-snow/70">
                     I started at FIS Global, was promoted to Senior Software Engineer, and moved with the same platform
-                    and client to Cognizant. The interesting problems now sit where reliable systems meet AI: models
-                    that are useful, gated, and observable in production, not just in a demo.
+                    and client to Cognizant. Along the way: Card on File tokenization, virtual cards for the first
+                    Google Pay launch in Trinidad and Tobago, and a production LLM banking assistant.
                   </p>
                   <button
                     type="button"
@@ -436,52 +421,10 @@ const AboutSection = () => {
                   </button>
                 </motion.div>
 
-                {/* Accent count */}
+                {/* Latest public push, beside the story */}
                 <motion.div
                   ref={setCard(5)}
-                  data-reveal-skip
-                  className="spot spot-light group relative rounded-lg overflow-hidden md:col-span-6 lg:col-span-4 bg-snow p-6 md:p-8 flex flex-col"
-                >
-                  <p className="relative t-heading text-3xl md:text-4xl text-night">Services in the estate</p>
-                  <p className="relative t-wordmark leading-none text-[6rem] md:text-[7.5rem] mt-auto pt-8 text-night">
-                    <ScrambleNumber value="30" suffix="+" suffixClassName="text-emerald-500 plus-pulse" />
-                  </p>
-                  <DrawRule className="w-10 relative bg-night/40 mt-4" />
-                </motion.div>
-
-                {/* Local time and availability */}
-                <motion.div ref={setCard(6)} className={`${card} md:col-span-3 lg:col-span-4 p-6 md:p-8 flex flex-col`}>
-                  <div className="flex flex-row md:flex-col min-[1400px]:flex-row items-start justify-between gap-4 md:gap-0 min-[1400px]:gap-4">
-                    <div>
-                      <p className="t-label">Local time</p>
-                      <p className="t-wordmark leading-none text-5xl md:text-6xl t-figure mt-5 whitespace-nowrap">
-                        {time.time.split(":")[0]}
-                        <span className="clock-colon">:</span>
-                        {time.time.split(":")[1]}
-                        <span data-no-split className="t-heading text-xl md:text-2xl text-muted ml-2">
-                          {time.period}
-                        </span>
-                      </p>
-                      <p className="t-caps text-muted text-[12px] mt-2">{PROFILE.city.split(",")[0]} · IST</p>
-                    </div>
-                    <div className="text-right md:text-left min-[1400px]:text-right md:mt-8 min-[1400px]:mt-0">
-                      <p className="t-label">Status</p>
-                      <p className="flex items-center justify-end md:justify-start min-[1400px]:justify-end gap-2.5 t-heading text-2xl md:text-3xl mt-5">
-                        <span className="relative flex h-2.5 w-2.5">
-                          <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60 animate-ping" />
-                          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
-                        </span>
-                        Open
-                      </p>
-                      <p className="t-caps text-muted text-[12px] mt-2">To opportunities</p>
-                    </div>
-                  </div>
-                </motion.div>
-
-                {/* Latest public push */}
-                <motion.div
-                  ref={setCard(7)}
-                  className={`${card} md:col-span-3 lg:col-span-8 p-6 md:p-8 flex flex-col min-w-0`}
+                  className={`${card} md:col-span-6 lg:col-span-4 p-6 md:p-8 flex flex-col min-w-0`}
                 >
                   <p className="t-label mb-auto">Latest on GitHub</p>
                   {latest ? (
@@ -491,7 +434,8 @@ const AboutSection = () => {
                     >
                       <span className="min-w-0">
                         <span className="block t-heading text-2xl md:text-3xl break-words">{latest.name}</span>
-                        <span className="block t-body text-muted mt-1 line-clamp-2">{latest.description}</span>
+                        {/* No `block` here: it would override line-clamp's display and let the text run on */}
+                        <span className="t-body text-muted mt-1 line-clamp-2">{latest.description}</span>
                       </span>
                       <span className="shrink-0 flex items-center gap-3 t-figure text-xs text-muted">
                         {monthDay(latest.updated_at)}

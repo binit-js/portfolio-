@@ -43,14 +43,14 @@ const WorkSection = () => {
         label="My work"
         title={
           <>
-            Systems that move money,
-            <br className="hidden md:block" /> and the AI on top.
+            Built for a bank,
+            <br className="hidden md:block" /> and on my own time.
           </>
         }
       >
         <p>
-          The card, payment, and alerting systems I have built at a bank, then AI I&apos;ve shipped there and built on
-          my own time. <span className="text-snow">Client specifics are generalised and no metrics are invented.</span>
+          Card, payment, and alerting systems in production at a bank, the AI assistant I shipped there, and AI projects
+          of my own. <span className="text-snow">Client specifics are generalised and no metrics are invented.</span>
         </p>
         <ExternalLink
           href={PROFILE.links.github}

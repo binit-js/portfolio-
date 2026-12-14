@@ -47,7 +47,7 @@ const errorText = (error: Error | undefined) => {
 };
 
 /**
- * The "Ask AI" panel: a light sheet in the corner on wide screens and the whole screen on phones,
+ * The "Ask AI" panel: a sheet in the corner on wide screens and the whole screen on phones,
  * over a dimmed page. Streams answers from POST /api/chat (Gemini via the AI SDK), with
  * suggested questions, links that jump to a section or open a project, retry, stop and clear.
  * Stays mounted after the first open so the conversation survives closing it.
@@ -97,12 +97,13 @@ const ChatPanel = ({
   }, [status, error, clearError, regenerate]);
 
   const [input, setInput] = useState("");
-  // Light or dark, remembered per browser; light by default
+  // Light or dark, remembered per browser; dark by default, so opening it on the dark site
+  // (full screen on phones) doesn't flash the screen white
   const [dark, setDark] = useState(() => {
     try {
-      return localStorage.getItem(THEME_KEY) === "dark";
+      return localStorage.getItem(THEME_KEY) !== "light";
     } catch {
-      return false;
+      return true;
     }
   });
   const toggleTheme = () =>

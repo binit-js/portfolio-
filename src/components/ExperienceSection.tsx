@@ -7,7 +7,6 @@ import { pad2 } from "@/lib/format";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { AwardCard } from "./ui/AwardCard";
 import { PROFILE } from "@/data/profile";
-import { PlatformZoom } from "./ui/PlatformZoom";
 import { ShippingSince } from "./ui/ShippingSince";
 import { onLayoutResize } from "@/lib/viewport";
 
@@ -44,9 +43,8 @@ const Stop = ({ refFn }: { refFn: (el: HTMLSpanElement | null) => void }) => (
 );
 
 /**
- * (Experience): "Shipping since 2021" stands up off a floor of lines, then the camera pulls back
- * from one service I own to the platform and the two employers around it. A line drops out of
- * that last view and becomes the rail the roles hang on. On wide screens each role is a scene:
+ * (Experience): "Shipping since 2021" stands up off a floor of lines, then the roles hang on a
+ * rail that runs from the first role to Education. On wide screens each role is a scene:
  * its number, dates, company and title stay pinned on the left while its achievements scroll
  * past on the right, the one in the middle of the screen lit and the rest dimmed, with the award
  * after the achievements that earned it and the stack last. The rail fills down to the pinned
@@ -77,15 +75,22 @@ const ExperienceSection = () => {
       const r = el.getBoundingClientRect();
       return r.top + r.height / 2 - top;
     };
-    // The rail runs from the top of the block, where the line from the zoom comes in, to the last stop
-    const end = centre(marks[marks.length - 1]);
-    if (track.current) track.current.style.height = `${end}px`;
-    // It fills down to the role being read: the pinned header's stop on wide screens, the middle of
-    // the screen on narrow ones; never short of the first stop, never past the last
+    // The rail runs from the first role's stop to the last stop
     const first = marks[0];
+    const start = centre(first);
+    const end = centre(marks[marks.length - 1]);
+    if (track.current) {
+      track.current.style.top = `${start}px`;
+      track.current.style.height = `${Math.max(0, end - start)}px`;
+    }
+    // It fills down to the role being read: the pinned header's stop on wide screens, the middle of
+    // the screen on narrow ones; never past the last stop
     const line = (scrub ? vh * PIN + first.offsetTop + first.offsetHeight / 2 : vh * 0.55) - top;
-    const tip = reduceMotion ? end : Math.min(Math.max(line, centre(first)), end);
-    if (fill.current) fill.current.style.height = `${Math.max(0, tip)}px`;
+    const tip = reduceMotion ? end : Math.min(Math.max(line, start), end);
+    if (fill.current) {
+      fill.current.style.top = `${start}px`;
+      fill.current.style.height = `${Math.max(0, tip - start)}px`;
+    }
 
     // The achievement nearest the middle of the screen is lit, the rest dimmed (wide screens only)
     const els = items.current.filter((el): el is HTMLLIElement => !!el);
@@ -128,18 +133,11 @@ const ExperienceSection = () => {
 
   return (
     <section id="experience" className="theme-dark text-snow relative scroll-mt-16">
-      {reduceMotion ? (
-        <StaticHeader />
-      ) : (
-        <>
-          <ShippingSince />
-          <PlatformZoom />
-        </>
-      )}
+      {reduceMotion ? <StaticHeader /> : <ShippingSince />}
 
       <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-12 pb-24 lg:pb-32">
         <div ref={railBox} className="relative pl-8 md:pl-14 pt-24 lg:pt-32">
-          {/* The rail: a hairline from the top of the block, filled in emerald down to the role being read */}
+          {/* The rail: a hairline from the first role's stop to the last, filled in emerald down to the role being read */}
           <span aria-hidden="true" ref={track} className="absolute left-[6px] md:left-[10px] top-0 w-px bg-line" />
           <span
             aria-hidden="true"

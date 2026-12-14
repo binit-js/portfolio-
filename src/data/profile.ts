@@ -3,8 +3,6 @@ export const PROFILE = {
   name: "Achyuth KP",
   first: "Achyuth",
   last: "KP",
-  /** The family name in full, as the Notes section sets it; the site shortens it to KP elsewhere */
-  surname: "Kalavala",
   title: "Software Engineer",
   email: "kpachyuthz@gmail.com",
   /** Under public/, relative to BASE_URL */
@@ -14,13 +12,15 @@ export const PROFILE = {
   timeZone: "Asia/Kolkata",
   // Midnight in Bengaluru, not UTC: a bare date string would start the clock at 05:30 IST and on 25 July in the US
   careerStart: new Date("2021-07-26T00:00:00+05:30"),
-  /** The hero statement, two lines in Antonio */
+  /** The headline in two lines, as the "Ask AI" assistant knows it */
   headline: ["Reliable systems.", "Useful AI."],
-  /** The hero line under the statement */
+  /** One line on the career so far, for the assistant */
   tagline:
     "Five years of backend engineering on a regulated banking platform, now applied to AI products that ship, verify, and hold up in production.",
+  /** The About section's introduction. The hero and the About statement already make the five-years-then-AI
+   *  point, so this one sticks to what I build and where */
   intro:
-    "Five years building the card, payment, and authentication systems behind retail, corporate, and mobile banking for First Citizens Bank in Trinidad and Tobago and Barbados taught me what production actually demands: correctness, security, and observability. I now bring that discipline to AI: a production banking assistant that verifies who it's talking to, and an on-device AI banking app where the model never leaves the phone.",
+    "I build the card, payment, and authentication systems behind retail, corporate, and mobile banking for First Citizens Bank in Trinidad and Tobago and Barbados. My AI work: a production banking assistant that verifies who it's talking to, and an on-device banking app where the model never leaves the phone.",
   /** Where the site is published; page URLs for search engines and link previews start here */
   site: "https://achyuthkp27.github.io/Portfolio/",
   links: {

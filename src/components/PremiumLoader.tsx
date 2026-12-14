@@ -1,7 +1,6 @@
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useLoading } from "@/hooks/useLoading";
-import { useMobile } from "@/hooks/useMobile";
 import { LOADER_WORDS } from "@/data/loader";
 
 /**
@@ -11,7 +10,9 @@ import { LOADER_WORDS } from "@/data/loader";
  * Guarded by src/components/__tests__/PremiumLoader.test.tsx and CLAUDE.md.
  */
 
-const WORD_DURATION_MS = 280;
+/** Long enough for each word to land sharp and be read: at 280ms, with a blur out and a blur in
+ *  between words, "Engineer" and "Creator" were replaced before they ever came into focus */
+const WORD_DURATION_MS = 350;
 const FINAL_WORD_HOLD_MS = 450;
 /** Safety net so the site can never stay covered. */
 const FALLBACK_UNLOCK_MS = 4000;
@@ -19,10 +20,8 @@ const FALLBACK_UNLOCK_MS = 4000;
 const PremiumLoader = () => {
   const { isLoading, setIsLoading } = useLoading();
   const [index, setIndex] = useState(0);
-  const isMobile = useMobile();
   // Reduced motion keeps the splash, only swapping movement for a plain crossfade
   const reduceMotion = useReducedMotion();
-  const useBlur = !isMobile && !reduceMotion;
   const offsetY = reduceMotion ? 0 : 20;
 
   // Word flip sequence
@@ -57,16 +56,15 @@ const PremiumLoader = () => {
           aria-label="Loading Achyuth KP's portfolio"
         >
           <div className="relative flex items-center justify-center">
-            <AnimatePresence mode="wait">
+            {/* Each word crossfades into the last one's place (popLayout lifts the leaving word out of
+                the flow) with no blur, so every word lands sharp instead of flashing past blurred.
+                The first word is on screen from the first frame (initial={false}) */}
+            <AnimatePresence mode="popLayout" initial={false}>
               <motion.div
                 key={index}
-                initial={
-                  index === 0
-                    ? { opacity: 1, y: 0, filter: useBlur ? "blur(0px)" : undefined }
-                    : { opacity: 0, y: offsetY, filter: useBlur ? "blur(10px)" : undefined }
-                }
-                animate={{ opacity: 1, y: 0, filter: useBlur ? "blur(0px)" : undefined }}
-                exit={{ opacity: 0, y: -offsetY, filter: useBlur ? "blur(10px)" : undefined }}
+                initial={{ opacity: 0, y: offsetY }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -offsetY }}
                 transition={{ duration: 0.2 }}
                 className="t-wordmark text-5xl md:text-7xl text-snow text-center pb-1 px-6"
                 aria-hidden="true"

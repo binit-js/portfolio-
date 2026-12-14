@@ -113,7 +113,7 @@ export const LazySection = ({
   const inView = near || idle;
 
   // Well off screen, the section's looping CSS animations pause (see [data-offscreen] in index.css),
-  // so a visitor reading elsewhere isn't paying for sparkles and blinking lights they can't see
+  // so a visitor reading elsewhere isn't paying for loops they can't see
   const { ref: visibleRef, inView: visible } = useInView({ rootMargin: "50% 0px", initialInView: true });
   const setRefs = useCallback(
     (node: HTMLDivElement | null) => {

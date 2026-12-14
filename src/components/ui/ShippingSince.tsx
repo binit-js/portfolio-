@@ -1,9 +1,7 @@
 /** Shipping since 2021: the career clock in a tunnel of light that folds up the page. */
 
 import { useEffect, useRef } from "react";
-import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
-import ExperienceTimer from "./ExperienceTimer";
-import { PROFILE } from "@/data/profile";
+import { useMotionValueEvent, useScroll } from "framer-motion";
 import { clamp01 } from "@/lib/format";
 import { phase } from "@/lib/phase";
 import { isTouchFirst, onLayoutResize } from "@/lib/viewport";
@@ -105,7 +103,6 @@ export const ShippingSince = () => {
   // From when the scene's top is still well down the screen, so the sun is already rising as it
   // comes into view and there is no empty frame after the section above, to a little after it pins
   const { scrollYProgress: enter } = useScroll({ target: ref, offset: ["start 0.6", "start -0.3"] });
-  const counter = useTransform(p, (v) => phase(v, SWEEP, SWEEP + 0.08));
 
   const layout = () => {
     const el = stage.current;
@@ -361,12 +358,6 @@ export const ShippingSince = () => {
         </div>
 
         <p className="t-label absolute top-24 md:top-28 left-6 md:left-10 lg:left-12">Experience</p>
-        <motion.div
-          style={{ opacity: counter }}
-          className="absolute left-6 md:left-10 lg:left-12 bottom-8 md:bottom-10"
-        >
-          <ExperienceTimer startDate={PROFILE.careerStart} inline />
-        </motion.div>
       </div>
     </div>
   );

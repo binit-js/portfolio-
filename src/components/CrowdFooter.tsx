@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowUp, Github, Instagram, Linkedin } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { useSmoothScroll } from "@/context/smoothScroll";
 import { useSectionScroll } from "@/hooks/useSectionScroll";
 import { hasKeyboardAndPointer, isMacPlatform, openCommandMenu, openTerminal } from "@/lib/shortcuts";
@@ -11,32 +11,8 @@ import { Crowd } from "@/components/ui/Crowd";
 import { openChat } from "@/lib/chat";
 import { setMotionOff, useMotionOff } from "@/lib/motionPreference";
 
-/** The classic footer's profiles, plus Instagram */
+/** The public profiles, plus Instagram: listed once, under "Get in touch" */
 const PROFILES = [...SOCIALS, { label: "Instagram", href: PROFILE.links.instagram }];
-
-/** The same profiles as icon buttons in the strip under the crowd */
-const ICONS = [
-  { label: "GitHub", href: PROFILE.links.github, icon: <Github className="w-[18px] h-[18px]" aria-hidden="true" /> },
-  {
-    label: "LinkedIn",
-    href: PROFILE.links.linkedin,
-    icon: <Linkedin className="w-[18px] h-[18px]" aria-hidden="true" />,
-  },
-  {
-    label: "Medium",
-    href: PROFILE.links.medium,
-    icon: (
-      <span className="t-heading text-[17px] leading-none" aria-hidden="true">
-        M
-      </span>
-    ),
-  },
-  {
-    label: "Instagram",
-    href: PROFILE.links.instagram,
-    icon: <Instagram className="w-[18px] h-[18px]" aria-hidden="true" />,
-  },
-];
 
 const control = "py-3 -my-3 inline-flex items-center gap-2 hover:text-snow transition-colors duration-fast";
 const heading = "text-sm text-muted mb-4";
@@ -50,7 +26,7 @@ const emailLink = `${linkLook} pt-[13px] pb-[9px] -mt-[13px] -mb-[9px]`;
 /**
  * Footer as the page's last scene: who, where to go, how to reach me, a goodbye, then the crowd,
  * people walking across a white band in front of the name with me standing among them.
- * Keeps the original footer's shortcuts hint and animation switch in the strip under it.
+ * The strip under it carries the shortcuts and the animation switch.
  */
 const CrowdFooter = () => {
   const { lenis } = useSmoothScroll();
@@ -151,34 +127,17 @@ const CrowdFooter = () => {
           // The invisible ::before stretches the tap target to 44px
           className="group absolute top-[24%] left-1/2 ml-[clamp(24px,3vw,46px)] inline-flex items-center gap-2 rounded-full rounded-bl-sm bg-night/90 px-3.5 py-2 text-[12px] md:text-[13px] font-medium text-snow shadow-[0_8px_24px_-8px_rgba(0,0,0,0.6)] backdrop-blur-sm hover:bg-night transition-colors before:absolute before:content-[''] before:-inset-y-[5px] before:inset-x-0"
         >
-          <span aria-hidden="true" className="relative flex w-2 h-2">
-            <span className="chat-ping absolute inset-0 rounded-full bg-emerald-400" />
-            <span className="relative w-2 h-2 rounded-full bg-emerald-400" />
-          </span>
+          {/* A steady dot: lit, not pinging */}
+          <span aria-hidden="true" className="w-2 h-2 rounded-full bg-emerald-400" />
           Ask me anything
         </button>
       </div>
 
       <div className="relative max-w-[1400px] mx-auto px-6 md:px-10 lg:px-12">
         {/* The floating "Ask AI" button and the bottom glass both step aside while this strip is on screen */}
-        <div data-chat-avoid data-glass-off className="grid gap-5 py-6 lg:grid-cols-[1fr_auto_1fr] lg:items-center">
+        <div data-chat-avoid data-glass-off className="grid gap-5 py-6 lg:grid-cols-[1fr_auto] lg:items-center">
           <p className="text-[13px] text-snow/75">Finally, some traffic on my website.</p>
-          <ul className="flex items-center gap-2.5 lg:justify-center">
-            {ICONS.map((p) => (
-              <li key={p.label}>
-                <ExternalLink
-                  href={p.href}
-                  aria-label={p.label}
-                  // The invisible ::before makes the 40px tile a 44px tap target (it is placed inside the 1px border)
-                  className="relative grid place-items-center w-10 h-10 rounded-[10px] border border-snow/20 text-snow/85 hover:text-night hover:bg-emerald-400 hover:border-emerald-400 transition-colors duration-fast before:absolute before:content-[''] before:-inset-[3px]"
-                >
-                  {p.icon}
-                </ExternalLink>
-              </li>
-            ))}
-          </ul>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-[13px] text-snow/75 lg:justify-end">
-            <span aria-hidden="true" className="hidden lg:block h-6 w-px bg-snow/15" />
             {mod && (
               <button type="button" onClick={openCommandMenu} className={control}>
                 <span className="t-figure text-snow/60">{mod} K</span> Quick menu

@@ -23,7 +23,7 @@
     --graphite: 0 0% 9%;
     --snow: 0 0% 100%;
     --stone: 0 0% 96%;
-    /* The pale ground shared by the belief, who-I-am and contact sections, and its inks */
+    /* The pale ground of the contact section, and its inks */
     --pale: 150 22% 95%;
     --pale-ink: 160 45% 22%;
     --pale-soft: 160 15% 40%;
@@ -203,54 +203,8 @@
   }
 }
 
-/* The + after a figure: a slow breathing pulse with a sharp blink every few cycles */
-@keyframes plus-pulse {
-  0%,
-  100% {
-    opacity: 0.55;
-    transform: scale(1);
-  }
-  40% {
-    opacity: 1;
-    transform: scale(1.1);
-  }
-  46% {
-    opacity: 0.25;
-  }
-  52% {
-    opacity: 1;
-  }
-  60% {
-    opacity: 1;
-    transform: scale(1.1);
-  }
-}
-.plus-pulse {
-  display: inline-block;
-  transform-origin: center;
-  animation: plus-pulse 3.2s ease-in-out infinite;
-}
-
-/* "Open to opportunities": an emerald status light that blinks, with a ring that ripples out */
-@keyframes live-blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.35;
-  }
-}
-@keyframes live-ring {
-  0% {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  100% {
-    transform: scale(2.6);
-    opacity: 0;
-  }
-}
+/* "Open to opportunities": a steady emerald status light with a soft glow. It used to blink and
+   send out a ripple, one of several loops that made the page flicker */
 .live-dot {
   position: relative;
   display: inline-block;
@@ -259,15 +213,6 @@
   border-radius: 9999px;
   background: hsl(153 60% 55%);
   box-shadow: 0 0 10px hsl(153 60% 55% / 0.8);
-  animation: live-blink 1.6s ease-in-out infinite;
-}
-.live-dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: inherit;
-  animation: live-ring 1.6s ease-out infinite;
 }
 
 /* ── README, GitHub-rendered HTML in the site's type ──────────────────── */
@@ -392,14 +337,13 @@
 }
 
 /* ── Scroll reveal ────────────────────────────────────────────────────────
-   Applied by useScrollReveal: blurred, faded and slightly low until first seen. */
+   Applied by useScrollReveal: faded and slightly low until first seen. No blur: blocks coming
+   into focus out of a blur read as a flash, so they only fade and rise. */
 .reveal {
   opacity: 0;
-  filter: blur(12px);
   transform: translateY(14px);
   transition:
     opacity 0.8s var(--ease),
-    filter 0.8s var(--ease),
     transform 0.8s var(--ease);
   transition-delay: var(--reveal-delay, 0ms);
 }
@@ -409,14 +353,11 @@
 }
 .reveal.is-in {
   opacity: 1;
-  /* none, not blur(0): blur(0) would leave a filter layer on every revealed element */
-  filter: none;
   transform: none;
 }
 /* Split text: the container only fades; its letters or words write themselves in,
    left to right and top to bottom, each unit staggered by its index. */
 .reveal-split {
-  filter: none;
   transform: none;
 }
 .rv-w {
@@ -446,7 +387,7 @@
 }
 /* Low-end laptops and desktops only (data-perf="low", see useLowEndDevice): text still fades in, but as
    one block. Its letters show with it instead of each animating on its own layer, which slow laptops can't
-   keep up with. On phones and tablets, low-end mode drops only the blur below; the letters still animate. */
+   keep up with. On phones and tablets, low-end mode drops only the frosted blur below; the letters still animate. */
 @media (hover: hover) and (pointer: fine) {
   html[data-perf="low"] .reveal .rv-u {
     animation: none;
@@ -461,13 +402,9 @@
     transform: none !important;
   }
 }
-/* Phones and tablets: text fades up as one block, with no blur and no letter-by-letter writing.
-   Every blurred block waiting below the fold is its own filter layer, and hundreds of letters
-   animating at once as a section arrives competed with the scroll for frames, even on fast phones. */
+/* Phones and tablets: text fades up as one block, with no letter-by-letter writing. Hundreds of
+   letters animating at once as a section arrives competed with the scroll for frames, even on fast phones. */
 @media (pointer: coarse) {
-  .reveal {
-    filter: none;
-  }
   .reveal .rv-u {
     animation: none;
   }
@@ -507,9 +444,7 @@ html[data-perf="low"] [style*="backdrop-filter"] {
    pause until it comes back near the viewport, so unseen loops don't keep the page busy.
    Named classes, not *: toggling the attribute then restyles only these few elements.
    A new infinite animation belongs in this list. */
-[data-offscreen]
-  :is(.plus-pulse, .live-dot, .trophy-gloss, .clock-colon, .sparkle, .text-shine, .animate-ping, .animate-pulse),
-[data-offscreen] .live-dot::after {
+[data-offscreen] :is(.trophy-gloss, .animate-ping, .animate-pulse) {
   animation-play-state: paused;
 }
 
@@ -706,7 +641,6 @@ html[data-motion="off"] .hero-orb {
 html[data-motion="off"] .reveal,
 html[data-motion="off"] .reveal .rv-u {
   opacity: 1 !important;
-  filter: none !important;
   transform: none !important;
 }
 
@@ -744,13 +678,6 @@ html[data-motion="off"] .reveal .rv-u {
     transparent 65%
   );
 }
-.spot-light::after {
-  background: radial-gradient(
-    420px circle at var(--mx, -999px) var(--my, -999px),
-    hsl(158 64% 40% / 0.12),
-    transparent 65%
-  );
-}
 @media (hover: hover) and (pointer: fine) {
   .spot {
     transition: translate 0.35s var(--ease);
@@ -758,92 +685,6 @@ html[data-motion="off"] .reveal .rv-u {
   .spot:hover {
     translate: 0 -4px;
   }
-}
-
-/* Local time: the colon ticks like a clock */
-@keyframes clock-colon {
-  50% {
-    opacity: 0.2;
-  }
-}
-.clock-colon {
-  animation: clock-colon 1s steps(1) infinite;
-}
-
-/* Award: four-point sparkles round the trophy, each twinkling on its own beat */
-@keyframes sparkle {
-  0%,
-  100% {
-    opacity: 0;
-    transform: scale(0.3) rotate(0deg);
-  }
-  15% {
-    opacity: 1;
-    transform: scale(1) rotate(45deg);
-  }
-  30% {
-    opacity: 0;
-    transform: scale(0.3) rotate(90deg);
-  }
-}
-.sparkle {
-  opacity: 0;
-  background: currentColor;
-  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
-  filter: drop-shadow(0 0 4px hsl(158 64% 52% / 0.9));
-  animation: sparkle 3.6s ease-in-out infinite;
-}
-
-/* Record: a light that passes across "Award" every few seconds */
-@keyframes text-shine {
-  0%,
-  60% {
-    background-position: 120% 0;
-  }
-  100% {
-    background-position: -20% 0;
-  }
-}
-.text-shine {
-  color: hsl(158 64% 52%);
-  background: linear-gradient(100deg, hsl(158 64% 52%) 40%, hsl(150 80% 85%) 50%, hsl(158 64% 52%) 60%);
-  background-size: 250% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: text-shine 5s ease-in-out infinite;
-}
-
-/* Contact: a detail switching on like a fluorescent tube */
-@keyframes flicker-on {
-  0% {
-    opacity: 0;
-  }
-  8% {
-    opacity: 0.9;
-  }
-  12% {
-    opacity: 0.1;
-  }
-  20% {
-    opacity: 0.8;
-  }
-  24% {
-    opacity: 0.2;
-  }
-  40% {
-    opacity: 1;
-  }
-  46% {
-    opacity: 0.4;
-  }
-  52%,
-  100% {
-    opacity: 1;
-  }
-}
-.flicker-on {
-  animation: flicker-on 0.9s linear both;
 }
 
 /* Menu sheet (MenuSheet, reel look): slides in from the right; on closing every letter, button
@@ -942,31 +783,7 @@ html[data-motion="off"] .reveal .rv-u {
   animation: none;
 }
 
-/* The footer's "Ask me anything" dot: a slow ripple, like a live status light */
-@keyframes chat-ping {
-  0% {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  80%,
-  100% {
-    transform: scale(2.4);
-    opacity: 0;
-  }
-}
-.chat-ping {
-  animation: chat-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .chat-ping {
-    animation: none;
-  }
-}
-[data-motion="off"] .chat-ping {
-  animation: none;
-}
-
-/* "Ask AI" panel themes: light (the default) and dark, from the site's own palette */
+/* "Ask AI" panel themes: dark (the default) and light, from the site's own palette */
 .chat-light {
   --chat-bg: var(--stone);
   --chat-fg: var(--night);

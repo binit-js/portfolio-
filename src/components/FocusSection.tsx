@@ -29,7 +29,8 @@ const STATS = [
 /**
  * What I believe, after lesmana.framer.website's "Why us": a dark panel fills the screen
  * with the belief and the portrait inside it, then closes in around them as you scroll until it is a
- * card on a pale ground with a faint grid, and the figures surface around it one by one.
+ * grey card on the black page with a faint grid, and the figures surface around it one by one.
+ * (It used to sit on pale mint; the jump from the dark hero to a near-white screen read as a flash.)
  */
 const FocusSection = () => {
   const reduceMotion = useReducedMotionConfig();
@@ -45,20 +46,20 @@ const FocusSection = () => {
   );
 
   // Phones and tablets: the shrink has nothing to shrink into (the card is the screen's width),
-  // so the card simply sits on the pale ground with the four figures in a grid beneath it
+  // so the card simply sits on the dark grid with the four figures in a grid beneath it
   if (!wide) {
     return (
       <section
         aria-label="A line about how I work"
         data-glass-off
-        className="relative bg-pale px-6 md:px-10 py-16 md:py-24"
+        className="relative bg-night px-6 md:px-10 py-16 md:py-24"
       >
         <div
           aria-hidden="true"
-          className="absolute inset-0 [background-image:linear-gradient(hsl(var(--pale-grid)/0.07)_1px,transparent_1px),linear-gradient(90deg,hsl(var(--pale-grid)/0.07)_1px,transparent_1px)] [background-size:28px_28px]"
+          className="absolute inset-0 [background-image:linear-gradient(hsl(0_0%_100%/0.06)_1px,transparent_1px),linear-gradient(90deg,hsl(0_0%_100%/0.06)_1px,transparent_1px)] [background-size:28px_28px]"
         />
         <div className="relative max-w-[560px] mx-auto">
-          <div className="bg-night text-snow rounded-sm p-8 md:p-11 flex flex-col">
+          <div className="bg-graphite text-snow rounded-sm p-8 md:p-11 flex flex-col">
             <p className="flex items-center gap-2 font-mono text-[12px] md:text-[13px] uppercase tracking-[0.16em] text-emerald-400">
               <span className="w-1 h-1 rounded-full bg-emerald-400" aria-hidden="true" />
               What I believe
@@ -82,10 +83,8 @@ const FocusSection = () => {
           <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8">
             {STATS.map((stat) => (
               <div key={stat.label}>
-                <dd className="t-wordmark leading-none text-5xl md:text-6xl text-[hsl(160_45%_26%)]">{stat.value}</dd>
-                <dt className="mt-2 font-mono text-[13px] uppercase tracking-[0.16em] text-[hsl(160_15%_35%)]">
-                  {stat.label}
-                </dt>
+                <dd className="t-wordmark leading-none text-5xl md:text-6xl text-emerald-400">{stat.value}</dd>
+                <dt className="mt-2 font-mono text-[13px] uppercase tracking-[0.16em] text-snow/60">{stat.label}</dt>
               </div>
             ))}
           </dl>
@@ -102,11 +101,11 @@ const FocusSection = () => {
       data-glass-off
       className={`relative ${reduceMotion ? "" : "h-[320vh]"}`}
     >
-      <div className="sticky top-0 h-screen overflow-hidden bg-pale">
+      <div className="sticky top-0 h-screen overflow-hidden bg-night">
         {/* Faint grid, strongest around the card */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 [background-image:linear-gradient(hsl(var(--pale-grid)/0.07)_1px,transparent_1px),linear-gradient(90deg,hsl(var(--pale-grid)/0.07)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(45%_55%_at_50%_50%,black,transparent)] [-webkit-mask-image:radial-gradient(45%_55%_at_50%_50%,black,transparent)]"
+          className="absolute inset-0 [background-image:linear-gradient(hsl(0_0%_100%/0.06)_1px,transparent_1px),linear-gradient(90deg,hsl(0_0%_100%/0.06)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(45%_55%_at_50%_50%,black,transparent)] [-webkit-mask-image:radial-gradient(45%_55%_at_50%_50%,black,transparent)]"
         />
 
         {/* The figures */}
@@ -115,7 +114,7 @@ const FocusSection = () => {
         ))}
 
         {/* The panel that becomes the card */}
-        <motion.div style={{ clipPath }} className="absolute inset-0 bg-night">
+        <motion.div style={{ clipPath }} className="absolute inset-0 bg-graphite">
           <div
             className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col justify-between p-8 md:p-11 text-snow"
             style={{ width: CARD_W, height: CARD_H }}
@@ -184,9 +183,9 @@ const Stat = ({
       }}
       className={`absolute hidden lg:block ${stat.side === "left" ? "text-right" : "text-left"}`}
     >
-      <p className="t-wordmark leading-none text-[clamp(3.4rem,6.5vw,6.5rem)] text-[hsl(160_45%_26%)]">{stat.value}</p>
+      <p className="t-wordmark leading-none text-[clamp(3.4rem,6.5vw,6.5rem)] text-emerald-400">{stat.value}</p>
       <p
-        className={`mt-3 font-mono text-[13px] md:text-[12px] uppercase tracking-[0.2em] text-[hsl(160_15%_35%)] max-w-[260px] ${stat.side === "left" ? "ml-auto" : ""}`}
+        className={`mt-3 font-mono text-[13px] md:text-[12px] uppercase tracking-[0.2em] text-snow/60 max-w-[260px] ${stat.side === "left" ? "ml-auto" : ""}`}
       >
         {stat.label}
       </p>

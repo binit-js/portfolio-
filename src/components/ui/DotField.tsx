@@ -4,15 +4,12 @@ import { isTouchFirst } from "@/lib/viewport";
 
 /** Brightness steps the dots are drawn in */
 const LEVELS = 12;
-/** A small fixed hash, so each dot keeps its own beat */
-const seedOf = (i: number, j: number) => {
-  const s = Math.sin(i * 127.1 + j * 311.7) * 43758.5453;
-  return s - Math.floor(s);
-};
+/** Every dot's resting brightness. They used to twinkle each on its own beat; now they hold steady */
+const REST = 0.31;
 
 /**
  * A field of fine emerald dots that lives a little: a soft band of light sweeps across it on a
- * slow loop, each dot twinkles on its own beat, and the field drifts with the page as you scroll.
+ * slow loop, and the field drifts with the page as you scroll. The dots themselves hold steady.
  * Drawn on a canvas, only while on screen and the tab is visible; one still frame under reduced
  * motion.
  */
@@ -64,11 +61,9 @@ export const DotField = ({
         const i = row + first;
         for (let col = 0; col * gap < w + gap; col++) {
           const x = col * gap + gap / 2;
-          const seed = seedOf(i, col);
           // The band: a slow diagonal sweep, sharp at its crest
           const sweep = Math.pow(Math.max(0, Math.sin((x * 0.7 + i * gap * 0.45) / 140 - t * 0.8)), 7);
-          const twinkle = 0.5 + 0.5 * Math.sin(t * (0.7 + seed * 1.5) + seed * 40);
-          const level = Math.min(LEVELS - 1, Math.floor((0.22 + 0.18 * twinkle + 0.55 * sweep) * LEVELS));
+          const level = Math.min(LEVELS - 1, Math.floor((REST + 0.55 * sweep) * LEVELS));
           const r = 0.85 + 0.75 * sweep;
           batches[level].rect(x - r, y - r, r * 2, r * 2);
         }

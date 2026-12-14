@@ -17,12 +17,11 @@ Five years building card, payment, and authentication systems for First Citizens
 - **What I believe:** a pinned statement with the numbers behind it: years in production, services in the estate, banking channels, and the 2024 award.
 - **Who I am:** a statement that fills in as you read it, then a bento. On wide screens the years counter fills the screen, shrinks into its slot, and the other cards deal out from behind it.
 - **Work:** a capsule rises and wipes WORK into view, opens into a swaying wall of letters, and the projects stack up over it as a deck. Eleven projects on six cards, related ones sharing a card, each with its problem, approach, outcome, stack, and links. Client specifics are generalised and no metrics are invented.
-- **What I build:** one pinned scene, a large number per service with its stack and where it shipped, and a progress rail of all five.
 - **How I think:** three principles coming down a grid corridor.
-- **Experience:** "Shipping since 2021" lies on a floor running to a sun and stands up over a crease onto the wall (drawn on a canvas so Safari matches Chrome). The camera then pulls back from Card on File, one service, to the 30+ service estate, the three banking channels, the platform across two countries, and the two employers. Each role pins its company and dates while its achievements light up in turn, with the FIS award after the work that earned it.
-- **Experiments:** public repos from the GitHub API as a large index list, the row in the middle of the screen lit, over a globe of particles that blasts apart as you scroll. Early Medium explainers sit under it.
+- **Experience:** "Shipping since 2021" lies on a floor running to a sun and stands up over a crease onto the wall (drawn on a canvas so Safari matches Chrome). Each role then pins its company and dates while its achievements light up in turn, with the FIS award after the work that earned it.
+- **Experiments:** public repos from the GitHub API as a large index list, the row in the middle of the screen lit, over a globe of particles that blasts apart as you scroll.
 - **Contact:** a small card on the pale grid grows until it fills the screen. Linger and the grid ripples.
-- **Footer:** the first name at wordmark scale, clipped by the page edge.
+- **Footer:** links and contact, then a crowd of hand-drawn people walking across a white band in front of the name, with me standing among them.
 - **Desktop extras:** a custom cursor whose ring opens over anything clickable, `⌘K` / `Ctrl+K` for a quick menu, and `` ` `` for an interactive terminal.
 
 Phones get native scrolling and lighter versions of the heavy effects (no backdrop blur, text revealed as whole blocks, slower canvases), and reduced motion gets a static page with all the same content.

@@ -24,7 +24,7 @@ const CARD_H = "min(320px, 56vh)";
 
 /**
  * The closing, as the bookend of What I believe: that section shrank a full-screen panel
- * into a card on the pale grid; this one starts as a small dark card on a grid of square cells,
+ * into a card on a dark grid; this one starts as a small dark card on a pale grid of square cells,
  * with the ways to reach me floating around it, and grows until it fills the screen and
  * swallows them. One heading carries it: "Let's talk." sits small in the card and grows with
  * it until it owns the screen; only then do the line and the two actions arrive under it.
@@ -232,7 +232,7 @@ const Fact = ({
   const edge = `calc(50% + ${CARD_W} / 2 + clamp(20px, 4vw, 64px))`;
   // The room between the card and the screen edge, so a long fact wraps instead of running off at 1024px
   const room = `calc(50% - ${CARD_W} / 2 - clamp(20px, 4vw, 64px) - 24px)`;
-  // Once it has slid in, it flickers on like a tube catching; scrolling back puts it out again
+  // Once it has slid in, it fades in (one fade, no flicker); scrolling back fades it out again
   const [lit, setLit] = useState(() => appear.get() > 0.6);
   useMotionValueEvent(appear, "change", (a) => setLit(a > 0.6));
   return (
@@ -248,7 +248,10 @@ const Fact = ({
       }}
       className={`absolute hidden lg:block ${fact.side === "left" ? "text-right" : "text-left"}`}
     >
-      <div className={lit ? "flicker-on" : "opacity-0"} style={{ animationDelay: `${index * 0.12}s` }}>
+      <div
+        className={`transition-opacity duration-500 ease-out ${lit ? "opacity-100" : "opacity-0"}`}
+        style={{ transitionDelay: lit ? `${index * 0.12}s` : "0s" }}
+      >
         <p className="font-mono text-[13px] uppercase tracking-[0.2em] text-night/55">{fact.label}</p>
         {fact.href ? (
           <a

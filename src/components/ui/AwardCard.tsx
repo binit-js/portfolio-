@@ -15,15 +15,6 @@ import {
  * corner, a bright edge, the award text and the FIS mark inside. It drops onto its base as it
  * scrolls into view, straightens as the card passes, and leans toward the pointer.
  */
-/** Where the sparkles sit around the plaque, and when each one twinkles */
-const SPARKLES = [
-  { top: "6%", left: "-10%", size: 10, delay: 0 },
-  { top: "28%", left: "104%", size: 7, delay: 0.9 },
-  { top: "62%", left: "-14%", size: 6, delay: 1.7 },
-  { top: "-6%", left: "78%", size: 8, delay: 2.4 },
-  { top: "84%", left: "100%", size: 9, delay: 3.1 },
-];
-
 const Trophy = ({
   spin,
   pointer,
@@ -112,21 +103,6 @@ const Trophy = ({
         <div className="relative mx-[-14px] mt-[-2px] h-7 rounded-[4px] bg-gradient-to-b from-[hsl(200_6%_16%)] to-[hsl(200_8%_6%)] shadow-[0_24px_40px_-16px_rgba(0,0,0,0.9),inset_0_1px_0_hsl(0_0%_100%/0.12)]" />
         <div className="relative mx-[-6px] h-2 rounded-b-[4px] bg-[hsl(200_8%_4%)]" />
       </motion.div>
-      {/* Sparkles twinkle round the plaque once it has landed */}
-      {!reduceMotion &&
-        SPARKLES.map((sp) => (
-          <span
-            key={sp.top + sp.left}
-            className="sparkle absolute pointer-events-none text-emerald-300"
-            style={{
-              top: sp.top,
-              left: sp.left,
-              width: sp.size,
-              height: sp.size,
-              animationDelay: `${1.2 + sp.delay}s`,
-            }}
-          />
-        ))}
       {/* Floor reflection */}
       <div className="absolute inset-x-6 -bottom-3 h-6 rounded-[50%] bg-emerald-400/20 blur-xl" />
     </motion.div>
@@ -186,7 +162,7 @@ export const AwardCard = () => {
           Individual recognition · Q1 2024
         </p>
         <h4 className="t-heading text-3xl md:text-4xl mt-4">
-          Above &amp; Beyond <span className="text-shine">Award</span>
+          Above &amp; Beyond <span className="text-emerald-400">Award</span>
         </h4>
         <p className="mt-4 t-body text-snow/75 max-w-sm">
           Given by FIS Global for critical project delivery on the First Citizens Bank platform. One of the individual
