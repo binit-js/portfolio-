@@ -55,6 +55,8 @@ export default defineConfig(({ command, isPreview }) => ({
         skipWaiting: true,
         clientsClaim: true,
         cleanupOutdatedCaches: true,
+        // Never intercept API calls, images, PDFs, or metadata files with the SPA shell
+        navigateFallbackDenylist: [/^\/api\//, /\.(?:jpg|jpeg|png|webp|gif|svg|ico|pdf|json|xml|txt)$/i],
         // Matched on the pathname so the routes work under the /Portfolio/ base and at the dev root alike
         runtimeCaching: [
           {
