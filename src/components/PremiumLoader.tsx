@@ -53,7 +53,7 @@ const PremiumLoader = () => {
           transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
           className="fixed inset-0 z-[200] flex items-center justify-center bg-night"
           role="status"
-          aria-label="Loading Achyuth KP's portfolio"
+          aria-label="Loading Binit Kumar Nayak's portfolio"
         >
           <div className="relative flex items-center justify-center">
             {/* Each word crossfades into the last one's place (popLayout lifts the leaving word out of

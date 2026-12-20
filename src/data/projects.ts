@@ -1,14 +1,13 @@
 import {
-  Server,
-  CreditCard,
-  BellOff,
-  Globe,
-  Database,
-  HardDrive,
-  ShieldCheck,
+  FileText,
+  Sprout,
+  CloudSun,
+  Armchair,
   Bot,
-  Mic,
-  Smartphone,
+  Code2,
+  ShoppingBag,
+  Wallet,
+  BookOpen,
   type LucideIcon,
 } from "lucide-react";
 
@@ -33,201 +32,158 @@ export interface Project {
   origin?: string;
 }
 
-// Professional case studies from banking platform work (client details generalized).
 export const projects: Project[] = [
   {
-    slug: "corporate-banking-microservices",
-    title: "Retail, Mobile & Corporate Banking",
+    slug: "prescription-reader",
+    title: "Prescription Reader (AI Medical OCR)",
+    cardTitle: "Prescription Reader",
     description:
-      "Spring Boot services in a 30+ microservice estate powering Retail Internet Banking, Corporate Internet Banking, and Mobile Banking for retail customers and hundreds of corporate clients.",
-    category: "Backend",
+      "AI-powered handwritten prescription reader with OCR extraction, medicine lookup, dosage scheduling, drug-interaction warnings, and multi-language translation.",
+    category: "AI",
     problem:
-      "Corporate clients needed new banking modules on a platform serving hundreds of organizations, under strict compliance requirements",
+      "Handwritten doctor prescriptions are often hard to decipher, leading to missed doses, confusion over medicine names, and accidental drug interactions.",
     solution:
-      "Designed and delivered three major corporate banking modules: REST APIs, Kafka event flows, and PostgreSQL persistence",
-    outcome: "Modules shipped to production and in daily use by corporate banking customers",
-    tags: ["Spring Boot", "Kafka", "PostgreSQL", "Redis", "Microservices"],
-    icon: Server,
-    featured: true,
-  },
-  {
-    slug: "maker-checker-authorization",
-    title: "Maker-Checker Authorization Framework",
-    description: "Dual-approval controls on financial transactions in Corporate Internet Banking.",
-    category: "Backend",
-    problem: "Financial transactions needed a second person to approve them before they went through",
-    solution: "Built a reusable maker-checker framework applied across corporate banking transaction flows",
-    outcome: "No financial transaction in Corporate Internet Banking goes through on one person's approval",
-    tags: ["Spring Boot", "Spring Security", "Maker-checker", "Audit"],
-    icon: ShieldCheck,
-    featured: true,
-  },
-  {
-    slug: "totp-authentication-system",
-    title: "TOTP Authentication & Push Approval",
-    description:
-      "RFC 6238-compliant TOTP with AES-256-GCM secret storage, QR enrollment, and Redis-backed replay prevention.",
-    category: "Backend",
-    problem: "Customers needed strong multi-factor authentication for logins and high-value transactions",
-    solution: "Implemented TOTP end to end plus push-notification approval from registered devices",
-    outcome: "MFA live across banking channels; replay attacks structurally prevented",
-    tags: ["Java", "Redis", "AES-256-GCM", "TOTP", "Security"],
-    icon: ShieldCheck,
-    featured: true,
-  },
-  {
-    slug: "card-tokenization",
-    title: "Card on File Network Tokenization",
-    description:
-      "Issuer-side Visa and Mastercard network tokenization, built as primary owner and taken to production in 3 months.",
-    category: "Backend",
-    problem:
-      "Merchants and wallets need network tokens in place of real card numbers, and the issuing bank has to answer the networks' provisioning and lifecycle calls",
-    solution:
-      "Designed and built the issuer-side services that handle Visa and Mastercard provisioning and token lifecycle calls, secured with JWT, JWE, and JWS",
-    outcome: "Live in production for both networks, 3 months from start",
-    tags: ["Java", "Spring Boot", "Network tokenization", "Visa", "Mastercard", "JWE/JWS"],
-    icon: HardDrive,
-    featured: true,
-  },
-  {
-    slug: "virtual-cards-google-pay",
-    title: "Virtual Cards and Google Pay, the first launch in Trinidad and Tobago",
-    cardTitle: "Virtual Cards and Google Pay",
-    description:
-      "In-app virtual cards with secure card number and CVV reveal and wallet provisioning, which powered the first Google Pay launch in Trinidad and Tobago.",
-    category: "Backend",
-    problem: "Customers wanted a card they could use the moment they asked for it, on the phone and in Google Pay",
-    solution:
-      "As primary backend owner, built virtual card issuance, secure card number and CVV reveal, and wallet provisioning in 3 months, inside a 6-month program with the UI and vendor teams",
+      "Built an AI prescription reader featuring 5 core upgrades: (1) Handwriting OCR & structured parsing, (2) Generic & brand medicine lookup with purpose info, (3) Automated dosage & reminder scheduling, (4) Real-time drug-interaction & allergy safety alerts, and (5) Multi-language patient-friendly summaries with voice read-aloud.",
     outcome:
-      "Powered the bank's Google Pay launch, the first in Trinidad and Tobago. Apple Pay provisioning is now in rollout",
-    tags: ["Java", "Spring Boot", "Kafka", "PostgreSQL", "Google Pay", "Apple Pay"],
-    icon: CreditCard,
+      "Turns complex handwritten prescriptions into clear, actionable, multilingual medication plans in seconds.",
+    tags: ["Python", "OCR", "Generative AI", "NLP", "React", "REST API"],
     featured: true,
+    icon: FileText,
+    origin: "Current project · 2026",
   },
   {
-    slug: "duplicate-alerts-race-condition",
-    title: "Duplicate Alerts, Fixed at the Root",
+    slug: "crop-prediction",
+    title: "Crop Prediction Model",
+    cardTitle: "Crop Prediction",
     description:
-      "A race condition sent customers the same SMS, email, and push alert more than once. Fixed with locking, claim-and-deliver, and idempotent sends.",
-    category: "Backend",
-    problem:
-      "Several scheduler instances picked up the same pending alerts, so Infobip delivered duplicates. The bank paid for every extra message, and customers reported double debits that never happened",
-    solution:
-      "Added scheduler locking, row-level locks when fetching alerts, claim-and-deliver status updates, and idempotent sends, so each alert is claimed by one worker and sent once",
-    outcome: "Duplicate vendor charges and false double-debit reports stopped",
-    tags: ["Java", "Spring Boot", "PostgreSQL", "Distributed locking", "Idempotency", "Infobip"],
-    icon: BellOff,
-    featured: true,
-  },
-  {
-    slug: "multi-region-apis",
-    title: "One API, Two Countries",
-    description: "A single set of APIs serving Trinidad and Tobago and Barbados, each region on its own database.",
-    category: "Backend",
-    problem:
-      "The bank runs in two countries with separate data, and duplicating every API per region doubles the work and the drift",
-    solution: "Resolved the region from the access token and routed each request to that region's database",
-    outcome: "One codebase and one set of contracts for both countries",
-    tags: ["Spring Boot", "Spring Security", "OAuth2", "PostgreSQL", "Multi-region"],
-    icon: Globe,
-  },
-  {
-    slug: "llm-banking-chatbot",
-    title: "LLM Banking Assistant",
-    description:
-      "A production banking assistant on Spring AI and Azure OpenAI that answers customer FAQs and checks who it is talking to before it touches an account.",
+      "AI-powered precision agriculture crop recommendation engine using supervised machine learning to predict optimal crops from soil and climate parameters.",
     category: "AI",
-    problem: "Routine questions, account lookups, and password resets took up support agents' time",
+    problem:
+      "Farmers need data-driven recommendations to pick the best crop for their specific soil nutrients and local weather conditions.",
     solution:
-      "Designed and launched an assistant that answers FAQs and handles account lookup and identity validation before password resets",
-    outcome: "In production, resolving routine requests without a support agent",
-    tags: ["Spring AI", "Azure OpenAI", "LangChain4j", "Java", "LLM"],
+      "Engineered a feature extraction pipeline processing 7 agronomic inputs (N, P, K, temperature, humidity, soil pH, rainfall) with Scikit-learn multi-class classification and Matplotlib visualization dashboards.",
+    outcome:
+      "High-accuracy crop recommendations surfaced through clear, interpretable performance metrics and agronomic insight charts.",
+    tags: ["Python", "Scikit-learn", "Pandas", "NumPy", "Matplotlib", "Machine Learning"],
+    featured: true,
+    icon: Sprout,
+    repo: "https://github.com/binit-js/Crop-Prediction",
+    origin: "Open source · 2025",
+  },
+  {
+    slug: "weather-intelligence",
+    title: "Atmos Weather Intelligence",
+    cardTitle: "Atmos Weather",
+    description:
+      "Real-time meteorological intelligence dashboard with multi-city concurrent search, live REST API weather feeds, and interactive Leaflet.js map visualization.",
+    category: "Full-stack",
+    problem:
+      "Standard weather apps lack multi-city comparison, clean localized indices, and interactive geographic context in one view.",
+    solution:
+      "Built a responsive dashboard with concurrent multi-city search, RESTful API integration for live feeds, geolocation-based Leaflet.js mapping, and smooth widget state transitions.",
+    outcome:
+      "Fast, intuitive real-time weather tracking across multiple cities and device breakpoints.",
+    tags: ["JavaScript", "REST API", "Leaflet.js", "HTML/CSS"],
+    featured: true,
+    icon: CloudSun,
+    repo: "https://github.com/binit-js/Wheather-Intelligence",
+    origin: "Open source · 2025",
+  },
+  {
+    slug: "furniture-ecommerce",
+    title: "B&S Furniture E-Commerce Platform",
+    cardTitle: "B&S Furniture",
+    description:
+      "Minimalist, responsive furniture e-commerce platform featuring smooth micro-interaction animations, a custom interactive product category explorer, and immersive galleries.",
+    category: "Full-stack",
+    problem:
+      "Online furniture shopping often feels cluttered and slow, making it hard to browse collections cleanly on mobile and desktop.",
+    solution:
+      "Designed and built a modern React & Next.js storefront with custom category exploration, CSS micro-interactions, and component-level lazy loading.",
+    outcome:
+      "Fast, production-ready UI with smooth transitions across desktop and mobile breakpoints.",
+    tags: ["React", "Next.js", "JavaScript", "CSS Animations"],
+    featured: true,
+    icon: Armchair,
+    repo: "https://github.com/binit-js/furniture",
+    origin: "Asirudh Software Internship · 2025",
+  },
+  {
+    slug: "ai-interviewer-simulation",
+    title: "AI Interviewer Simulation System",
+    cardTitle: "AI Interviewer",
+    description:
+      "AI-powered mock interview simulation platform that generates domain-specific questions, evaluates candidate responses in natural language, and delivers structured feedback.",
+    category: "AI",
+    problem:
+      "Students preparing for technical interviews often lack realistic, adaptive practice with immediate, structured evaluation.",
+    solution:
+      "Integrated generative AI models and NLP pipelines to generate contextual interview questions, score natural-language answers, and return actionable feedback.",
+    outcome:
+      "Adaptive mock interview sessions tailored to specific technical domains, built during a hackathon.",
+    tags: ["Python", "NLP", "Generative AI", "LLMs"],
+    featured: true,
     icon: Bot,
+    origin: "Hackathon · 2025",
   },
   {
-    slug: "elk-observability-rollout",
-    title: "ELK + Kafka Observability",
-    description: "Centralized logging and cross-service search for a 30+ service estate.",
-    category: "Infrastructure",
-    problem: "Production triage meant grepping scattered logs across on-prem services",
-    solution:
-      "Set up the ELK Stack with Kafka as the log transport, so every service's logs land in one searchable place",
-    outcome: "Production issues are traced from one search across all services",
-    tags: ["Elasticsearch", "Logstash", "Kibana", "Kafka"],
-    icon: Database,
-  },
-  {
-    slug: "aegis-ai",
-    title: "AegisAI, a GenAI platform for banking operations",
-    cardTitle: "AegisAI",
+    slug: "code-to-visuals",
+    title: "Code to Visuals",
     description:
-      "A multi-tenant GenAI platform on Spring AI: a compliance copilot that answers only from internal documents with citations, dispute agents with human approval, an OAuth2-secured MCP server, and guardrails on every model call.",
-    category: "AI",
-    problem: "Bank staff can't paste policies and statements into a model that may invent answers or leak them",
-    solution:
-      "Built a copilot that cites its sources, Kafka-triggered agents that draft dispute resolutions for a human to approve, and a guardrail pipeline for PII, prompt injection, and output validation",
-    outcome: "Open source; a sovereign mode runs fully local with zero data egress",
-    tags: ["Spring AI", "MCP", "Agents", "RAG", "pgvector", "Guardrails"],
-    icon: ShieldCheck,
-    featured: true,
-    repo: "https://github.com/achyuthkp27/spring-ai-langchain4j",
-    origin: "Own time · open source",
+      "TypeScript tool for transforming code concepts into clean, interactive visual representations.",
+    category: "Full-stack",
+    tags: ["TypeScript", "Frontend"],
+    featured: false,
+    icon: Code2,
+    repo: "https://github.com/binit-js/code-to-visuals",
+    origin: "Open source",
   },
   {
-    slug: "voxos",
-    title: "VoxOs, a voice agent for the Mac",
-    cardTitle: "VoxOs",
+    slug: "ecommerce-react",
+    title: "React E-Commerce Store",
     description:
-      "A macOS menu-bar app in Swift that turns speech into text and actions: dictation into any field, shell commands, and app control, all transcribed on the Mac. macOS 14.4 and up, GPL-3.0.",
-    category: "AI",
-    problem: "Dictation on the Mac stops at text; turning speech into actions meant leaving the keyboard for the mouse",
-    solution:
-      "Built a menu-bar agent in Swift that transcribes on-device and maps phrases to shell commands, app focus, and dictation into the active cursor",
-    outcome: "Open source under GPL-3.0 and in daily use; audio never leaves the machine",
-    tags: ["Swift", "macOS", "On-device speech", "Agents"],
-    icon: Mic,
-    featured: true,
-    repo: "https://github.com/achyuthkp27/VoxOs",
-    origin: "Own time · open source · GPL-3.0",
+      "Modern React-based e-commerce web application with product browsing, responsive layout, and interactive cart flows.",
+    category: "Full-stack",
+    tags: ["React", "JavaScript", "CSS"],
+    featured: false,
+    icon: ShoppingBag,
+    repo: "https://github.com/binit-js/ecommerce-react",
+    origin: "Open source",
   },
   {
-    slug: "kairo-offline-ai-bank",
-    title: "Kairo, an offline-first AI bank",
-    cardTitle: "Kairo",
+    slug: "expense-tracker",
+    title: "Expense Tracker",
     description:
-      "A mobile banking app whose assistant runs on the phone. Qwen answers questions about your accounts, finds transactions by meaning, flags odd charges, and plans bills, with nothing sent to a server.",
-    category: "AI",
-    problem: "Banking assistants send transaction history to a cloud model; the privacy cost is the whole ledger",
-    solution:
-      "Ran a small LLM on the phone with local vector search over transactions, so coaching, anomaly detection, and planning work with no network at all",
-    outcome: "Open source; every feature works in airplane mode",
-    tags: ["React Native", "Qwen", "On-device LLM", "Vector search", "SQLite"],
-    icon: Smartphone,
-    featured: true,
-    repo: "https://github.com/achyuthkp27/kairo-offline-ai-bank",
-    origin: "Own time · open source",
+      "Lightweight JavaScript web app for logging, categorizing, and tracking personal income and expenses.",
+    category: "Full-stack",
+    tags: ["JavaScript", "HTML/CSS"],
+    featured: false,
+    icon: Wallet,
+    repo: "https://github.com/binit-js/exepence_tracker",
+    origin: "Open source",
+  },
+  {
+    slug: "library-management",
+    title: "Library Web App",
+    description:
+      "Interactive JavaScript library management application for organizing and browsing book collections.",
+    category: "Full-stack",
+    tags: ["JavaScript", "HTML/CSS"],
+    featured: false,
+    icon: BookOpen,
+    repo: "https://github.com/binit-js/library",
+    origin: "Open source",
   },
 ];
 
-/** What the Work section shows, by slug: the banking systems first, then applied AI as one card, then VoxOs */
-export const WORK = {
-  banking: [
-    "card-tokenization",
-    "virtual-cards-google-pay",
-    "duplicate-alerts-race-condition",
-    "multi-region-apis",
-    "corporate-banking-microservices",
-    "totp-authentication-system",
-    "elk-observability-rollout",
-  ],
-  ai: ["llm-banking-chatbot", "aegis-ai", "kairo-offline-ai-bank"],
-  spotlight: "voxos",
-} as const;
-
-export const projectBySlug = (slug: string) => {
+export const projectBySlug = (slug: string): Project => {
   const found = projects.find((p) => p.slug === slug);
-  if (!found) throw new Error(`Unknown project: ${slug}`);
+  if (!found) throw new Error(`Unknown project slug: ${slug}`);
   return found;
 };
+
+export const WORK = {
+  banking: ["prescription-reader", "crop-prediction", "weather-intelligence"],
+  ai: ["furniture-ecommerce", "ai-interviewer-simulation", "code-to-visuals", "ecommerce-react"],
+  spotlight: "expense-tracker",
+} as const;

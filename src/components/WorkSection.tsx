@@ -13,12 +13,12 @@ import { WorkScene } from "./ui/WorkScene";
 const ORDER = [...WORK.banking, ...WORK.ai, WORK.spotlight];
 /** How the deck shares cards: related projects sit on one card, in the same order */
 const GROUPS = [
-  ["card-tokenization", "virtual-cards-google-pay"],
-  ["duplicate-alerts-race-condition"],
-  ["multi-region-apis", "corporate-banking-microservices"],
-  ["totp-authentication-system", "elk-observability-rollout"],
-  ["llm-banking-chatbot", "aegis-ai", "kairo-offline-ai-bank"],
-  ["voxos"],
+  ["prescription-reader"],
+  ["crop-prediction"],
+  ["weather-intelligence"],
+  ["furniture-ecommerce", "ecommerce-react"],
+  ["ai-interviewer-simulation"],
+  ["code-to-visuals", "expense-tracker", "library-management"],
 ];
 
 /**
@@ -43,14 +43,15 @@ const WorkSection = () => {
         label="My work"
         title={
           <>
-            Built for a bank,
-            <br className="hidden md:block" /> and on my own time.
+            Built for impact,
+            <br className="hidden md:block" /> powered by AI.
           </>
         }
       >
         <p>
-          Card, payment, and alerting systems in production at a bank, the AI assistant I shipped there, and AI projects
-          of my own. <span className="text-snow">Client specifics are generalised and no metrics are invented.</span>
+          Full-stack web apps, machine learning models, and generative AI projects — from an AI Prescription Reader and
+          Crop Prediction engine to real-time weather dashboards and modern e-commerce.{" "}
+          <span className="text-snow">All built hands-on and grounded in real code.</span>
         </p>
         <ExternalLink
           href={PROFILE.links.github}

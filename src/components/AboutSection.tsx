@@ -17,7 +17,7 @@ import { clamp01, monthDay } from "@/lib/format";
 import { phase } from "@/lib/phase";
 
 const STATEMENT =
-  "I spent five years building the systems that move money. Now I build the AI that works on top of them, with the same standards.";
+  "I build scalable full-stack web applications and practical AI tools that turn real-world ideas into clean, reliable software.";
 
 const card = "spot relative rounded-lg border border-line bg-tile overflow-hidden";
 
@@ -33,14 +33,14 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 /** The counter card's face: the name, the live counter, and the line under it */
 const CounterFace = ({ timerRef }: { timerRef?: React.Ref<HTMLDivElement> }) => (
   <>
-    <span className="relative t-figure text-[13px] tracking-[0.3em] uppercase text-snow/70">Achyuth KP</span>
+    <span className="relative t-figure text-[13px] tracking-[0.3em] uppercase text-snow/70">{PROFILE.name}</span>
     <div ref={timerRef} className="relative my-auto py-8">
       <ExperienceTimer startDate={PROFILE.careerStart} compact />
     </div>
     <div className="relative">
-      <p className="t-heading text-3xl md:text-4xl">Production first</p>
+      <p className="t-heading text-3xl md:text-4xl">Always building</p>
       <DrawRule center className="w-10 bg-snow/30 my-4" />
-      <p className="t-body text-snow/70 text-[15px]">Counted from my first day at FIS Global, July 2021.</p>
+      <p className="t-body text-snow/70 text-[15px]">Counted from my first day at GIET University, August 2024.</p>
     </div>
   </>
 );
@@ -351,7 +351,7 @@ const AboutSection = () => {
                   <span className="t-figure text-xs text-muted [writing-mode:vertical-rl] rotate-180">
                     Software Engineer
                   </span>
-                  <span className="t-heading text-xl [writing-mode:vertical-rl] rotate-180">Achyuth KP</span>
+                  <span className="t-heading text-xl [writing-mode:vertical-rl] rotate-180">{PROFILE.name}</span>
                 </motion.div>
 
                 {/* Tall dark card with the live counter over smoke */}
@@ -404,9 +404,10 @@ const AboutSection = () => {
                   <h3 className="t-heading text-3xl md:text-4xl">Same platform, higher bar</h3>
                   <DrawRule className="w-10 bg-line mt-5 mb-5" />
                   <p className="t-body text-snow/70">
-                    I started at FIS Global, was promoted to Senior Software Engineer, and moved with the same platform
-                    and client to Cognizant. Along the way: Card on File tokenization, virtual cards for the first
-                    Google Pay launch in Trinidad and Tobago, and a production LLM banking assistant.
+                    I'm pursuing my B.Tech in Computer Science (Data Science) at GIET University, with internships at
+                    Asirudh Software and EduSkills and certifications from IBM (GenAI) and Adobe × UNICEF. Along the
+                    way: an AI Prescription Reader, a Crop Prediction Model, Atmos Weather Intelligence, and B&S
+                    Furniture E-Commerce.
                   </p>
                   <button
                     type="button"

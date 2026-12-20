@@ -39,7 +39,7 @@ const COMMANDS: { name: string; description?: string }[] = [
 ];
 
 const BOOT_LINES: { type: HistoryEntry["type"]; text: string }[] = [
-  { type: "system", text: "booting ACHYUTH_OS v2.4.1 …" },
+  { type: "system", text: "booting BINIT_OS v2.4.1 …" },
   { type: "system", text: "mounting /career … ok" },
   { type: "system", text: "establishing secure line … ok" },
   { type: "system", text: 'Authorization recognized. Type "help" to view directory.' },
@@ -49,8 +49,8 @@ const DEPLOY_LINES: { type: HistoryEntry["type"]; text: string }[] = [
   { type: "system", text: "PIPELINE_TRIGGERED: release/prod" },
   { type: "output", text: "[1/5] unit tests ........... all passed" },
   { type: "output", text: "[2/5] build ................ dist/ ready (vite, 2.5s)" },
-  { type: "output", text: "[3/5] kafka consumers ...... rebalanced, lag 0" },
-  { type: "output", text: "[4/5] k8s rollout .......... 3/3 pods healthy" },
+  { type: "output", text: "[3/5] ai pipelines ......... ready, models warm" },
+  { type: "output", text: "[4/5] rest apis & ui ....... endpoints healthy" },
   { type: "output", text: "[5/5] smoke checks ......... all endpoints 200" },
   { type: "system", text: "PROD IS GREEN. Ship it." },
 ];
@@ -351,7 +351,7 @@ export default function TerminalOverlay({ forceOpen = false, onClose }: Terminal
               `IDENTITY: ${PROFILE.name.toUpperCase()}`,
               `ROLE: ${PROFILE.title.toUpperCase()}`,
               `LOC: ${PROFILE.city.toUpperCase()}`,
-              "FOCUS: BANKING MICROSERVICES & AI INTEGRATION",
+              "FOCUS: FULL-STACK WEB & AI ENGINEERING",
               `EMAIL: ${PROFILE.email}`,
             ].join("\n"),
           });
@@ -424,40 +424,24 @@ export default function TerminalOverlay({ forceOpen = false, onClose }: Terminal
               <div className="my-2 space-y-3">
                 {[
                   {
-                    group: "BACKEND",
-                    items: ["Java", "Concurrency", "Spring Boot", "Spring Security", "Spring Data JPA", "gRPC"],
-                  },
-                  { group: "DATA & MESSAGING", items: ["PostgreSQL", "Redis", "Kafka", "NATS JetStream", "MinIO"] },
-                  {
-                    group: "PAYMENTS",
-                    items: ["Visa · Mastercard tokenization", "Google Pay", "Apple Pay", "Montran"],
+                    group: "LANGUAGES",
+                    items: ["Python", "Java", "C", "JavaScript", "HTML", "CSS"],
                   },
                   {
-                    group: "SECURITY & AI",
-                    items: [
-                      "JWT / JWE",
-                      "OAuth2",
-                      "TOTP / MFA",
-                      "Maker-checker",
-                      "Spring AI",
-                      "Azure OpenAI",
-                      "LangChain4j",
-                    ],
+                    group: "FRAMEWORKS",
+                    items: ["React", "Next.js", "Django", "Bootstrap", "jQuery"],
                   },
-                  { group: "FRONTEND", items: ["ReactJS", "JavaScript"] },
                   {
-                    group: "QUALITY & OPS",
-                    items: [
-                      "JUnit",
-                      "Mockito",
-                      "Jenkins",
-                      "Docker",
-                      "Kubernetes",
-                      "ELK Stack",
-                      "Prometheus",
-                      "Grafana",
-                      "AWS",
-                    ],
+                    group: "AI & ML",
+                    items: ["Machine Learning", "Generative AI", "LLMs", "Prompt Engineering", "Scikit-learn", "NLP"],
+                  },
+                  {
+                    group: "DATA SCIENCE",
+                    items: ["Pandas", "NumPy", "Matplotlib", "Jupyter Notebook", "Google Colab"],
+                  },
+                  {
+                    group: "BACKEND & TOOLS",
+                    items: ["REST API Design", "SQL", "MySQL", "Django ORM", "Git", "GitHub", "Linux"],
                   },
                 ].map((row) => (
                   <div key={row.group}>
@@ -479,15 +463,19 @@ export default function TerminalOverlay({ forceOpen = false, onClose }: Terminal
           newHistory.push({
             type: "output",
             text: (
-              <pre className="my-2 text-[11px] sm:text-xs leading-relaxed whitespace-pre overflow-x-auto">{`* 2026 ── cognizant · software engineer
-│         merge: fis-global → cognizant (client rebadge)
-* 2026 ── fis global · senior software engineer
-│         tag: above-and-beyond-award (q1 2024)
-* 2021 ── fis global · software engineer
-│         retail · corporate · mobile banking · trinidad and tobago · barbados
-* 2020 ── aniworks · software development intern
-│
-* init ── b.e. computer science, class of 2021`}</pre>
+              <pre className="my-2 text-[11px] sm:text-xs leading-relaxed whitespace-pre overflow-x-auto">{`* 2026 ── eduskills · python full stack intern
+│         django · sql · rest apis · git workflows
+* 2026 ── adobe × unicef · design fundamentals with ai
+│         score: 82.5% · human-centered ai design
+* 2025 ── ibm · genai certification program
+│         llm architectures · prompt engineering
+* 2025 ── asirudh software · backend development intern
+│         portfolio rest api · furniture e-commerce
+* 2024 ── giet university · b.tech cse (data science)
+│         2024–2028 · odisha, india
+* 2024 ── sriram science residential college
+│         higher secondary school
+* 2022 ── s.n high school · schooling`}</pre>
             ),
           });
           break;
@@ -554,12 +542,12 @@ export default function TerminalOverlay({ forceOpen = false, onClose }: Terminal
 `}</pre>
                 </div>
                 <div className="space-y-1">
-                  <div className="text-emerald-400 font-bold underline">achyuth@os</div>
-                  <div className="text-xs">OS: achyuth-sh 1.0</div>
+                  <div className="text-emerald-400 font-bold underline">binit@os</div>
+                  <div className="text-xs">OS: binit-sh 1.0</div>
                   <div className="text-xs">Host: portfolio-v3</div>
                   <div className="text-xs">Kernel: react-v18.x</div>
-                  <div className="text-xs">Shell: achyuth-sh</div>
-                  <div className="text-xs">Uptime: {uptimeYears} years (banking-grade)</div>
+                  <div className="text-xs">Shell: binit-sh</div>
+                  <div className="text-xs">Uptime: {uptimeYears} years (building &amp; shipping)</div>
                   <div className="text-xs">Terminal: matrix-{theme}</div>
                 </div>
               </div>
@@ -699,7 +687,7 @@ export default function TerminalOverlay({ forceOpen = false, onClose }: Terminal
           <div className="flex items-center gap-3">
             <Terminal size={14} className="text-muted" aria-hidden="true" />
             <span className="t-label">Terminal</span>
-            <span className="t-figure text-[11px] text-muted hidden sm:inline">achyuth@os:~</span>
+            <span className="t-figure text-[11px] text-muted hidden sm:inline">binit@os:~</span>
           </div>
           <button
             type="button"
@@ -724,7 +712,7 @@ export default function TerminalOverlay({ forceOpen = false, onClose }: Terminal
               >
                 {line.type === "input" ? (
                   <>
-                    <span className="shrink-0 opacity-70">achyuth@os:~$</span>
+                    <span className="shrink-0 opacity-70">binit@os:~$</span>
                     <span className="text-white font-bold">{line.text}</span>
                   </>
                 ) : (
@@ -735,7 +723,7 @@ export default function TerminalOverlay({ forceOpen = false, onClose }: Terminal
 
             {!isBooting && (
               <form onSubmit={handleCommand} className="flex gap-2 items-center mt-3 group">
-                <span className="opacity-70">achyuth@os:~$</span>
+                <span className="opacity-70">binit@os:~$</span>
                 <input
                   ref={inputRef}
                   type="text"

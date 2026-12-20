@@ -21,13 +21,13 @@ const StaticHeader = () => (
     <p className="t-label mb-10 lg:mb-14">Experience</p>
     <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-8 items-end">
       <h2 className="t-statement text-5xl md:text-7xl lg:text-[5.5rem]">
-        Five years,
+        Building fast,
         <br />
-        one platform.
+        shipping real AI.
       </h2>
       <p className="t-body text-snow/60 text-[17px] md:text-[19px] max-w-md lg:justify-self-end">
-        Hired at FIS Global, recognised with an individual award, promoted to Senior Software Engineer, then{" "}
-        <span className="text-snow">moved with the same platform and team to Cognizant</span>.
+        Interned at EduSkills and Asirudh Software, certified by IBM (GenAI) and Adobe × UNICEF, and{" "}
+        <span className="text-snow">building practical AI and full-stack software</span>.
       </p>
     </div>
   </div>
@@ -256,6 +256,16 @@ const ExperienceSection = () => {
                   <div>
                     <p className="text-[17px] md:text-[19px] leading-snug text-snow">{PROFILE.education.title}</p>
                     <p className="mt-2 text-[15px] text-snow/70">{PROFILE.education.org}</p>
+                    <div className="mt-5 space-y-4 border-t border-line pt-4">
+                      {PROFILE.schooling.map((s) => (
+                        <div key={s.org}>
+                          <p className="text-[16px] leading-snug text-snow">
+                            {s.title} <span className="t-figure text-[13px] text-muted ml-1">· {s.year}</span>
+                          </p>
+                          <p className="mt-1 text-[14px] text-snow/70">{s.org}</p>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>

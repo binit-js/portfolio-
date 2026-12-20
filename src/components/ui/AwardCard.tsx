@@ -84,7 +84,7 @@ const Trophy = ({
             <br />
             Individual Award
           </p>
-          <p className="relative mt-2 text-[12px] font-medium text-emerald-300">FIS Global · Q1</p>
+          <p className="relative mt-2 text-[12px] font-medium text-emerald-300">Adobe × UNICEF · 2026</p>
           <span className="relative block w-10 h-px bg-snow/50 mt-5 mb-6" />
           <img
             src={`${import.meta.env.BASE_URL}images/fis-logo-white.png`}
@@ -165,7 +165,7 @@ export const AwardCard = () => {
           Above &amp; Beyond <span className="text-emerald-400">Award</span>
         </h4>
         <p className="mt-4 t-body text-snow/75 max-w-sm">
-          Given by FIS Global for critical project delivery on the First Citizens Bank platform. One of the individual
+          Earned 82.5% in Adobe’s AI-powered design certification, aligned with UNICEF’s human-centered design standards.
           awards for the quarter, not a team credit.
         </p>
       </div>

@@ -240,14 +240,14 @@ const Hero = () => {
             start={1.4}
             step={0.03}
             className="text-base md:text-[17px] text-white/60 font-medium leading-[1.6]"
-            text="I build *reliable* backend systems and *useful* AI. Five years on a *regulated* banking platform taught me what production demands: correctness, security, and code that *holds* up."
+            text="I build *scalable* full-stack web apps and *practical* AI tools. From Python & Django backends to React interfaces and ML models, I focus on clean code that *solves* real problems."
           />
           <BlurWords
             show={show}
             start={1.7}
             step={0.022}
             className="text-xs md:text-sm text-white/55 font-light leading-relaxed"
-            text="I mainly work with Java, Spring Boot, Kafka, and Python, and today I own cards, payments, and an LLM assistant for a *banking* *platform*."
+            text="I mainly work with Python, Django, React, Next.js, and Machine Learning, and I'm currently building an *AI* *Prescription* *Reader*."
           />
 
           <motion.div {...rise(2.2)} className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">

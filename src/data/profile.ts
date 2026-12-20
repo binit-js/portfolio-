@@ -1,113 +1,109 @@
 /** The person, as the site introduces them. Facts only; nothing here is invented. */
 export const PROFILE = {
-  name: "Achyuth KP",
-  first: "Achyuth",
-  last: "KP",
-  title: "Software Engineer",
-  email: "kpachyuthz@gmail.com",
+  name: "Binit Kumar Nayak",
+  first: "Binit",
+  last: "Kumar Nayak",
+  title: "Software Engineer & AI Developer",
+  email: "binitkumarnayak1235@gmail.com",
   /** Under public/, relative to BASE_URL */
-  resume: "achyuth-kp-resume.pdf",
-  resumeDownloadName: "achyuth-kp-resume.pdf",
-  city: "Bengaluru, India",
+  resume: "binit-kumar-nayak-resume.pdf",
+  resumeDownloadName: "binit-kumar-nayak-resume.pdf",
+  city: "Odisha, India",
   timeZone: "Asia/Kolkata",
-  // Midnight in Bengaluru, not UTC: a bare date string would start the clock at 05:30 IST and on 25 July in the US
-  careerStart: new Date("2021-07-26T00:00:00+05:30"),
+  careerStart: new Date("2024-08-01T00:00:00+05:30"),
   /** The headline in two lines, as the "Ask AI" assistant knows it */
-  headline: ["Reliable systems.", "Useful AI."],
+  headline: ["Full-stack systems.", "Practical AI."],
   /** One line on the career so far, for the assistant */
   tagline:
-    "Five years of backend engineering on a regulated banking platform, now applied to AI products that ship, verify, and hold up in production.",
-  /** The About section's introduction. The hero and the About statement already make the five-years-then-AI
-   *  point, so this one sticks to what I build and where */
+    "Computer Science undergraduate specializing in full-stack web development, Python backend engineering, and AI-driven solutions.",
+  /** The About section's introduction */
   intro:
-    "I build the card, payment, and authentication systems behind retail, corporate, and mobile banking for First Citizens Bank in Trinidad and Tobago and Barbados. My AI work: a production banking assistant that verifies who it's talking to, and an on-device banking app where the model never leaves the phone.",
+    "I'm a Computer Science (Data Science) undergraduate at GIET University building scalable, data-driven web applications with Python, Django, React, Next.js, and machine learning. My work spans precision agriculture modeling, real-time weather intelligence, minimalist e-commerce platforms, and generative AI tools.",
   /** Where the site is published; page URLs for search engines and link previews start here */
-  site: "https://achyuthkp27.github.io/Portfolio/",
+  site: "https://github.com/binit-js",
   links: {
-    github: "https://github.com/achyuthkp27",
-    linkedin: "https://www.linkedin.com/in/kpachyuth",
-    medium: "https://medium.com/@kpachyuthz",
-    instagram: "https://www.instagram.com/achyuth_kp/",
+    github: "https://github.com/binit-js",
+    linkedin: "https://www.linkedin.com/in/binit-kumar-nayak",
+    medium: "https://github.com/binit-js",
+    instagram: "https://github.com/binit-js",
   },
-  /** How I think: who I am and how I work, in five lines */
+  /** How I think: who I am and how I work */
   principles: [
     {
       title: "Curious first, certain later.",
       note: "I'd rather ask the obvious question than defend a wrong assumption. Most hard problems are misunderstandings in disguise.",
     },
     {
-      title: "Correctness isn't negotiable.",
-      note: "Fast is good. Right is required. I don't ship what I can't stand behind.",
+      title: "Ship with craftsmanship.",
+      note: "Clean APIs, responsive interfaces, and smooth micro-interactions matter just as much as the logic underneath.",
     },
     {
-      title: "Build for the long run.",
-      note: "Trends pass. Fundamentals, taste, and reliability compound. I choose the thing that will still make sense in five years.",
+      title: "Build for real impact.",
+      note: "From precision agriculture to AI interview coaching, I focus on applying software and AI to solve practical problems.",
     },
   ],
   /** Closes the Experience list */
   education: {
-    year: "2021",
-    title: "B.E. Computer Science & Engineering",
-    org: "Sri Siddhartha Institute of Technology",
+    year: "2024 – 2028",
+    title: "B.Tech in Computer Science — Data Science",
+    org: "Gandhi Institute of Engineering and Technology University",
   },
+  /** Prior schooling history */
+  schooling: [
+    {
+      year: "2024",
+      title: "Higher Secondary School",
+      org: "Sriram Science Residential College",
+    },
+    {
+      year: "2022",
+      title: "Schooling",
+      org: "S.N High School",
+    },
+  ],
 } as const;
 
 /** The public profiles, in the order the site lists them */
 export const SOCIALS = [
   { label: "LinkedIn", href: PROFILE.links.linkedin },
   { label: "GitHub", href: PROFILE.links.github },
-  { label: "Medium", href: PROFILE.links.medium },
 ] as const;
 
-/** What I do: five services with the real stack behind each */
+/** What I do: services with the real stack behind each */
 export const SERVICES: { title: string; blurb: string; stack: string[]; proof: { label: string; href: string }[] }[] = [
   {
-    title: "Backend systems",
+    title: "Full-stack web development",
     blurb:
-      "Spring Boot services that move real money: APIs, domain rules, concurrency, and the failure handling around them.",
-    stack: ["Java 21", "Spring Boot", "Spring Data JPA", "JUnit", "Mockito"],
+      "End-to-end web applications combining clean RESTful backends with responsive, animated front-end interfaces.",
+    stack: ["Python", "Django", "React", "Next.js", "JavaScript", "HTML/CSS", "Bootstrap", "jQuery"],
     proof: [
-      { label: "Five years on a banking platform", href: "#experience" },
-      { label: "One API set for two countries", href: "#case-multi-region-apis" },
+      { label: "EduSkills Python Full Stack Intern", href: "#experience" },
+      { label: "B&S Furniture E-Commerce Platform", href: "#projects" },
     ],
   },
   {
-    title: "Event-driven platforms",
-    blurb: "Kafka estates where one slow consumer never stalls a payment.",
-    stack: ["Apache Kafka", "NATS JetStream", "Redis", "PostgreSQL", "Circuit breakers", "Idempotency"],
+    title: "Backend & API engineering",
+    blurb: "SQL-backed data models, REST API layers, and production-grade Python services built for reliability.",
+    stack: ["Python", "Django ORM", "REST API Design", "SQL", "MySQL", "Git & GitHub"],
     proof: [
-      { label: "30+ service estate on one bus", href: "#experience" },
-      { label: "Duplicate alerts fixed at the root", href: "#case-duplicate-alerts-race-condition" },
-      { label: "ELK and Kafka observability", href: "#case-elk-observability-rollout" },
+      { label: "Asirudh Software Backend Intern", href: "#experience" },
+      { label: "Atmos Weather Intelligence", href: "#projects" },
     ],
   },
   {
-    title: "Security and payments",
+    title: "AI & machine learning",
     blurb:
-      "Issuer-side card tokenisation, virtual cards in Google Pay and Apple Pay, maker-checker approval, TOTP, and token security.",
-    stack: ["Spring Security", "OAuth2", "JWT / JWE / JWS", "TOTP", "Visa · Mastercard", "Google Pay · Apple Pay"],
+      "Supervised ML models, generative AI pipelines, and prompt-engineered workflows applied to real-world problems.",
+    stack: ["Machine Learning", "Generative AI", "LLMs", "Prompt Engineering", "Scikit-learn", "NLP"],
     proof: [
-      { label: "Card on File network tokenisation", href: "#case-card-tokenization" },
-      { label: "First Google Pay launch in Trinidad and Tobago", href: "#case-virtual-cards-google-pay" },
-      { label: "TOTP with replay prevention", href: "#case-totp-authentication-system" },
+      { label: "Crop Prediction Model", href: "#projects" },
+      { label: "AI Interviewer Simulation System", href: "#projects" },
     ],
   },
   {
-    title: "Delivery and operations",
-    blurb: "Containerised, shipped often, and observable: Jenkins, Kubernetes, and the ELK stack.",
-    stack: ["AWS", "Docker", "Kubernetes", "Jenkins", "ELK · Prometheus · Grafana"],
-    proof: [{ label: "Every log, one search bar", href: "#case-elk-observability-rollout" }],
-  },
-  {
-    title: "AI, the next chapter",
-    blurb:
-      "The same production standards applied to models: assistants that check who is asking before they answer, and AI that runs on the device so the data stays there.",
-    stack: ["Spring AI", "Azure OpenAI", "LangChain4j", "On-device LLMs", "RAG", "Qwen"],
-    proof: [
-      { label: "LLM banking assistant in production", href: "#case-llm-banking-chatbot" },
-      { label: "AegisAI, GenAI platform for banking operations", href: "#case-aegis-ai" },
-      { label: "Kairo, offline-first AI bank", href: "#case-kairo-offline-ai-bank" },
-      { label: "VoxOs, voice agent for the Mac", href: "#case-voxos" },
-    ],
+    title: "Data science & visualization",
+    blurb: "Feature extraction pipelines and interactive dashboards that turn raw parameters into clear insights.",
+    stack: ["Pandas", "NumPy", "Matplotlib", "Jupyter Notebook", "Google Colab"],
+    proof: [{ label: "Crop Prediction Model", href: "#projects" }],
   },
 ];

@@ -1,4 +1,4 @@
-/** Shipping since 2021: the career clock in a tunnel of light that folds up the page. */
+/** Shipping since 2025: the career clock in a tunnel of light that folds up the page. */
 
 import { useEffect, useRef } from "react";
 import { useMotionValueEvent, useScroll } from "framer-motion";
@@ -65,7 +65,7 @@ const ShippingWords = ({ refFn }: { refFn: (el: HTMLDivElement | null) => void }
   >
     <span className="block text-snow text-[min(25vw,25vh)] md:text-[min(17.6vw,25vh)]">Shipping</span>
     <span className="block text-snow text-[min(41vw,41vh)] md:text-[min(29vw,41vh)]">since</span>
-    <span className="block text-emerald-400 text-[min(49vw,62vh)] md:text-[min(34.3vw,62vh)]">2021</span>
+    <span className="block text-emerald-400 text-[min(49vw,62vh)] md:text-[min(34.3vw,62vh)]">2025</span>
   </div>
 );
 
@@ -73,7 +73,7 @@ const ShippingWords = ({ refFn }: { refFn: (el: HTMLDivElement | null) => void }
  * Experience opens after wodniack.dev's "Coding my way since 1987". You look down a tunnel at
  * an emerald sun: a wall of cells above folds back into the ceiling, and the floor runs out of
  * the distance to a crease, where it turns down into a flat wall of cells facing you. Every
- * line of the tunnel runs straight to the sun. "Shipping since 2021" lies on the floor, leaning
+ * line of the tunnel runs straight to the sun. "Shipping since 2025" lies on the floor, leaning
  * toward the sun and shrinking into the distance, and comes toward you as you scroll, over the
  * crease, until it stands flat on the wall. The scene builds as you arrive: the sun rises, the
  * lines run out of it, then the words come down the floor.
@@ -308,7 +308,7 @@ export const ShippingSince = () => {
 
   return (
     <div ref={ref} data-reveal-skip data-glass-off className="relative h-[300vh]">
-      <p className="sr-only">Shipping since 2021</p>
+      <p className="sr-only">Shipping since 2025</p>
       <div ref={stage} aria-hidden="true" className="sticky top-0 h-screen overflow-hidden bg-night">
         {/* The tunnel's lines, all running to the sun */}
         <svg ref={rays_} className="absolute left-0 top-0 w-full will-change-transform">

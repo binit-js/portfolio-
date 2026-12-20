@@ -11,9 +11,9 @@ interface SEOProps {
 
 const SITE_URL = PROFILE.site;
 
-const DEFAULT_TITLE = "Achyuth KP | Software Engineer | Backend systems & AI products";
+const DEFAULT_TITLE = "Binit Kumar Nayak | Software Engineer & AI Developer";
 const DEFAULT_DESCRIPTION =
-  "Achyuth KP, Software Engineer building card, payment, and authentication systems for a bank, plus AI-powered products: Java, Spring Boot, Kafka, Python, Spring AI, LangChain4j, and Azure OpenAI.";
+  "Binit Kumar Nayak — Computer Science undergraduate building full-stack web apps and AI-driven solutions with Python, Django, React, Next.js, and Machine Learning.";
 
 /**
  * Per-route meta. index.html carries the same tags marked data-rh, so Helmet replaces them

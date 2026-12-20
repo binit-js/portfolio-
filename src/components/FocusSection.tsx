@@ -14,16 +14,16 @@ const years = Math.floor((Date.now() - PROFILE.careerStart.getTime()) / (365.25 
 /** Real figures only, placed around the card: left column top-down, then right */
 const STATS = [
   { value: `${years}+`, label: "Years building production systems", side: "left", top: "16%" },
-  { value: "30+", label: "Services in the estate", side: "left", top: "46%" },
+  { value: "12+", label: "Public GitHub repositories", side: "left", top: "46%" },
   // The same 30% step as the left pair (16% → 46%), measured up from 2024 below it
   {
     value: "3",
-    label: "Banking channels on one platform",
+    label: "Core internships & programs",
     side: "right",
     bottom: `calc(50% - ${CARD_H} / 2 + 30%)`,
   },
   // Sits on the card's bottom edge: its last line lines up with the card's foot
-  { value: "2024", label: "Above & Beyond award, FIS Global", side: "right", bottom: `calc(50% - ${CARD_H} / 2)` },
+  { value: "82.5%", label: "Adobe × UNICEF Design with AI", side: "right", bottom: `calc(50% - ${CARD_H} / 2)` },
 ] as const;
 
 /**

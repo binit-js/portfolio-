@@ -69,7 +69,7 @@ export const resetSnapshotForTests = () => {
 };
 
 /** Repos the owner wants first, in this order, ahead of the rest by last update. */
-export const FEATURED_REPOS = ["VoxOs", "spring-ai-langchain4j", "kairo-offline-ai-bank", "forge-fit"];
+export const FEATURED_REPOS = ["Crop-Prediction", "Wheather-Intelligence", "furniture", "code-to-visuals", "ecommerce-react"];
 /**
  * Repos that never show, lowercase: the profile README repo, and college-era projects that
  * don't reflect the work today. They stay on GitHub; the site just doesn't list them.

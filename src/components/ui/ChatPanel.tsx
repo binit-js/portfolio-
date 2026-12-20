@@ -18,6 +18,7 @@ import { useScrollLock } from "@/hooks/useScrollLock";
 import { useSectionScroll } from "@/hooks/useSectionScroll";
 import { useSmoothScroll } from "@/context/smoothScroll";
 import { CHAT_API_URL, SUGGESTED_QUESTIONS } from "@/lib/chat";
+import { localChatResponse } from "@/lib/chatLocalFallback";
 import { renderChatMarkdown, type ChatLink } from "@/lib/chatMarkdown";
 import { DUR, EASE } from "@/lib/motion";
 import { PROFILE } from "@/data/profile";
@@ -69,6 +70,27 @@ const ChatPanel = ({
       new DefaultChatTransport({
         api: CHAT_API_URL,
         prepareSendMessagesRequest: ({ messages }) => ({ body: { messages: messages.slice(-HISTORY) } }),
+        fetch: async (input, init) => {
+          const extractLastUserText = () => {
+            try {
+              const parsed = JSON.parse(String(init?.body ?? "{}")) as { messages?: UIMessage[] };
+              const lastUser = [...(parsed.messages ?? [])].reverse().find((m) => m.role === "user");
+              return lastUser ? textOf(lastUser) : "";
+            } catch {
+              return "";
+            }
+          };
+          try {
+            const res = await fetch(input, init);
+            // When no Gemini API key is configured (503) or no backend exists (404/405), answer locally from src/data
+            if (res.status === 503 || res.status === 404 || res.status === 405) {
+              return localChatResponse(extractLastUserText());
+            }
+            return res;
+          } catch {
+            return localChatResponse(extractLastUserText());
+          }
+        },
       }),
     [],
   );

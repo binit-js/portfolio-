@@ -121,7 +121,7 @@ const ChatLauncher = () => {
             onClick={() => show()}
             onPointerEnter={() => void loadPanel()}
             onFocus={() => void loadPanel()}
-            aria-label="Ask AI about Achyuth"
+            aria-label="Ask AI about Binit"
             aria-haspopup="dialog"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}

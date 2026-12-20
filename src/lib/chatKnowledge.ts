@@ -9,7 +9,6 @@
 import { PROFILE, SERVICES, SOCIALS } from "../data/profile.ts";
 import { experiences } from "../data/experience.ts";
 import { projects, WORK } from "../data/projects.ts";
-import { posts } from "../data/writing.ts";
 import { NAV_ITEMS } from "../data/nav.ts";
 
 /** Sections a reply can link to, as `[label](section:id)`; ids match the elements on the home page */
@@ -53,22 +52,29 @@ export const buildKnowledge = (): string => {
     ),
 
     `## Education`,
-    `${PROFILE.education.title}, ${PROFILE.education.org} (${PROFILE.education.year}).`,
+    list([
+      `${PROFILE.education.title}, ${PROFILE.education.org} (${PROFILE.education.year}).`,
+      ...PROFILE.schooling.map((s) => `${s.title}, ${s.org} (${s.year}).`),
+    ]),
 
     `## Awards`,
-    `Above and Beyond Individual Award, FIS Global, Q1 2024, for critical project delivery (an individual award, not a team credit). Promoted to Senior Software Engineer at FIS Global.`,
+    `Recognized by internship supervisors at Asirudh Software for teamwork, rapid problem-solving, and consistent delivery. Earned 82.5% in Adobe × UNICEF Design Fundamentals with AI (Feb 2026).`,
 
     `## Certifications`,
-    `None are listed on the portfolio.`,
+    list([
+      `Python Full Stack Development — EduSkills (Mar 2026)`,
+      `Generative AI Professional Certification — IBM (Dec 2025)`,
+      `Design Fundamentals with AI (Score: 82.5%) — Adobe × UNICEF (Feb 2026)`,
+    ]),
 
     `## Projects`,
-    `Each project has its own page, linked as [title](project:slug). Banking work is client work with specifics generalised; no metrics are invented.`,
+    `Each project has its own page, linked as [title](project:slug). All listed projects are real work from Binit's resume and GitHub.`,
     ...projects
       .filter((p) => shown.has(p.slug))
       .map((p) =>
         [
           `### ${p.title} (slug: ${p.slug}${p.category ? `, ${p.category}` : ""})`,
-          p.origin ? `Context: ${p.origin}` : "Context: professional work at the bank",
+          p.origin ? `Context: ${p.origin}` : "Context: personal project",
           p.description,
           p.problem ? `Problem: ${p.problem}.` : "",
           p.solution ? `Approach: ${p.solution}.` : "",
@@ -80,8 +86,8 @@ export const buildKnowledge = (): string => {
           .join("\n"),
       ),
 
-    `## Writing (Medium, 2020)`,
-    list(posts.map((post) => `${post.title} (${post.published}): ${post.takeaway} ${post.url}`)),
+    `## Writing`,
+    `No blog posts are listed on the portfolio yet.`,
 
     `## Site sections you can link to`,
     list(CHAT_SECTIONS.map((s) => `[${s.label}](section:${s.id})`)),
