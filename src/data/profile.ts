@@ -20,7 +20,7 @@ export const PROFILE = {
   intro:
     "I'm a Computer Science (Data Science) undergraduate at GIET University building scalable, data-driven web applications with Python, Django, React, Next.js, and machine learning. My work spans precision agriculture modeling, real-time weather intelligence, minimalist e-commerce platforms, and generative AI tools.",
   /** Where the site is published; page URLs for search engines and link previews start here */
-  site: "https://github.com/binit-js",
+  site: "https://bn-portfolio-n.vercel.app/",
   links: {
     github: "https://github.com/binit-js",
     linkedin: "https://www.linkedin.com/in/binit-kumar-nayak",

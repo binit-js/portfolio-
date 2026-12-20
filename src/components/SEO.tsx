@@ -23,7 +23,7 @@ const DEFAULT_DESCRIPTION =
 const SEO = ({
   title = DEFAULT_TITLE,
   description = DEFAULT_DESCRIPTION,
-  image = `${SITE_URL}og-image.jpg?v=2`,
+  image = `${SITE_URL}og-image.jpg?v=3`,
   url = SITE_URL,
   type = "website",
 }: SEOProps) => {
