@@ -10,7 +10,7 @@ import { chatApi } from "./vite/chatApi.ts";
  * (CI, local `npm run build`, `npm run preview`) uses the /Portfolio/ base.
  * The dev server stays at the root for convenience.
  */
-const PAGES_BASE = "/Portfolio/";
+const PAGES_BASE = process.env.VITE_BASE ?? "/";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ command, isPreview }) => ({
@@ -37,9 +37,10 @@ export default defineConfig(({ command, isPreview }) => ({
       // Install prompts fetch the manifest icons themselves; precaching them cost ~174 KB on every first visit
       includeManifestIcons: false,
       manifest: {
-        name: "Achyuth KP | Software Engineer",
-        short_name: "Achyuth KP",
-        description: "Achyuth KP, Software Engineer building reliable backend systems and AI-powered products.",
+        name: "Binit Kumar Nayak | Software Engineer & AI Developer",
+        short_name: "Binit Kumar Nayak",
+        description:
+          "Binit Kumar Nayak — Computer Science undergraduate building full-stack web apps and AI-driven solutions.",
         theme_color: "#000000",
         background_color: "#000000",
         display: "standalone",
